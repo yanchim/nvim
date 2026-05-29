@@ -1033,6 +1033,7 @@ later(function()
       ocaml = { 'ocamlformat' },
       python = { 'ruff_fix', 'ruff_format' },
       rust = { 'rustfmt' },
+      sql = { 'sqruff' },
       toml = { 'oxfmt' },
       typescript = { 'oxlint', 'oxfmt' },
       typescriptreact = { 'oxlint', 'oxfmt' },
