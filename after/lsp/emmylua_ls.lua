@@ -1,3 +1,4 @@
+---@type vim.lsp.Config
 return {
   on_init = function(client)
     -- If the workspace has its own emmylua_ls/lua_ls config file, defer to it.
@@ -32,15 +33,16 @@ return {
       workspace = {
         library = {
           vim.env.VIMRUNTIME,
+
           -- Add additional paths here.
           '${3rd}/luv/library',
+          -- '${3rd}/busted/library',
+
           vim.fn.stdpath('data') .. '/site/pack',
-          -- '${3rd}/busted/library'
+
           -- For LSP Settings Type Annotations: https://github.com/neovim/nvim-lspconfig#lsp-settings-type-annotations
           vim.api.nvim_get_runtime_file('lua/lspconfig', false)[1],
         },
-        -- Or pull in all of 'runtimepath'. May be slower! https://github.com/neovim/nvim-lspconfig/issues/3189
-        -- library = vim.api.nvim_get_runtime_file('', true),
       },
     },
   },

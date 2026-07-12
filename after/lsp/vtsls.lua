@@ -1,4 +1,12 @@
-local vue_language_server_path = vim.fn.expand('~') .. '/.bun/install/global/node_modules/@vue/language-server'
+local vue_language_server_path = (function()
+  local root = vim.fn.system('npm root -g'):gsub('%s+$', '')
+  if vim.v.shell_error ~= 0 or root == '' then
+    vim.notify('npm root -g failed; @vue/language-server not found', vim.log.levels.WARN)
+    return nil
+  end
+  return root .. '/@vue/language-server'
+end)()
+
 local vue_plugin = {
   name = '@vue/typescript-plugin',
   location = vue_language_server_path,
@@ -6,6 +14,7 @@ local vue_plugin = {
   configNamespace = 'typescript',
 }
 
+---@type vim.lsp.Config
 return {
   settings = { vtsls = { tsserver = { globalPlugins = { vue_plugin } } } },
   filetypes = {

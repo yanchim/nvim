@@ -11,9 +11,8 @@ local now_if_args = vim.fn.argc(-1) > 0 and now or later
 
 --- Define custom autocommand group and helper to create an autocommand.
 --- Autocommands are Neovim's way to define actions that are executed on events
---- (like creating a buffer, setting an option, etc.).
+--- (like creating a buffer, setting an option, etc. `:help autocommand`).
 ---
---- @see `:help autocommand`
 --- @see vim.api.nvim_del_autocmd
 --- @param event vim.api.keyset.events|vim.api.keyset.events[] Event(s) that will trigger the handler (`callback` or `command`).
 --- @param opts vim.api.keyset.create_autocmd Options dict:
@@ -149,35 +148,6 @@ new_autocmd('FileType', {
   desc = "Proper 'formatoptions'",
 })
 
--- Diagnostics
---
--- Neovim has built-in support for showing diagnostic messages. This
--- configures a more conservative display while still being useful.
--- See `:h vim.diagnostic` and `:h vim.diagnostic.config()`.
--- Use `later()` to avoid sourcing `vim.diagnostic` on startup
-later(function()
-  vim.diagnostic.config({
-    -- Show signs on top of any other sign, but only for warnings and errors
-    --- @type vim.diagnostic.Opts.Signs
-    signs = { priority = 9999, severity = { min = 'WARN', max = 'ERROR' } },
-    -- Show all diagnostics as underline (for their messages type `<Leader>ld`)
-    --- @type vim.diagnostic.Opts.Underline
-    underline = { severity = { min = 'HINT', max = 'ERROR' } },
-    -- Show more details immediately for errors on the current line
-    --- @type vim.diagnostic.Opts.VirtualLines
-    virtual_lines = false,
-    --- @type vim.diagnostic.Opts.VirtualText
-    virtual_text = {
-      current_line = true,
-      severity = { min = 'ERROR', max = 'ERROR' },
-    },
-    -- Don't update diagnostics when typing
-    update_in_insert = false,
-  })
-end)
-
-os.setlocale('C')
-
 if vim.uv.os_uname().sysname == 'Windows_NT' then
   vim.o.shell = vim.fn.executable('pwsh') == 1 and 'pwsh'
     or vim.fn.executable('powershell') == 1 and 'powershell'
@@ -296,13 +266,13 @@ vim.keymap.set('c', '<C-E>', '<End>', { noremap = true, desc = 'Eol' })
 vim.keymap.set('c', '<C-D>', '<Delete>', { noremap = true, desc = 'Delete char' })
 vim.keymap.set('c', '<C-F>', '<Right>', { noremap = true, desc = 'Forward char' })
 vim.keymap.set('c', '<C-B>', '<Left>', { noremap = true, desc = 'Backward char' })
-vim.keymap.set('i', '<C-A>', '<Home>', { noremap = true, desc = 'Delete char' })
+vim.keymap.set('c', '<C-O>', '<C-F>', { noremap = true, desc = 'Command window' })
+
+vim.keymap.set('i', '<C-A>', '<Home>', { noremap = true, desc = 'Home' })
 vim.keymap.set('i', '<C-D>', '<Delete>', { noremap = true, desc = 'Delete char' })
-vim.keymap.set('i', '<C-E>', '<End>', { noremap = true, desc = 'Delete char' })
+vim.keymap.set('i', '<C-E>', '<End>', { noremap = true, desc = 'End' })
 vim.keymap.set('i', '<C-N>', '<Down>', { noremap = true, desc = 'Next line' })
 vim.keymap.set('i', '<C-P>', '<Up>', { noremap = true, desc = 'Prev line' })
-
-vim.keymap.set('c', '<C-O>', '<C-F>', { noremap = true, desc = 'Command' })
 
 vim.keymap.set('t', 'jk', '<C-\\><C-N>', { noremap = true, desc = 'Exit terminal INSERT mode' })
 
@@ -494,12 +464,6 @@ now_if_args(function()
   -- Makes `:h MiniMisc.put()` and `:h MiniMisc.put_text()` public
   misc.setup()
 
-  -- Change current working directory based on the current file path. It
-  -- searches up the file tree until the first root marker ('.git' or 'Makefile')
-  -- and sets their parent directory as a current directory.
-  -- This is helpful when simultaneously dealing with files from several projects.
-  misc.setup_auto_root()
-
   -- Restore latest cursor position on file open
   misc.setup_restore_cursor()
 
@@ -664,6 +628,8 @@ later(function()
     { noremap = true, desc = 'Search hipatterns' }
   )
 end)
+
+later(function() require('mini.input').setup() end)
 
 later(function() require('mini.jump').setup() end)
 
@@ -902,8 +868,6 @@ end)
 now_if_args(function()
   add({ 'https://github.com/neovim/nvim-lspconfig' })
 
-  local pickers = require('mini.extra').pickers
-
   new_autocmd('LspAttach', {
     pattern = '*',
     callback = function()
@@ -926,48 +890,52 @@ now_if_args(function()
       vim.keymap.set('n', '<Leader>ls', vim.lsp.buf.document_symbol, { noremap = true, desc = 'Symbol (document)' })
       vim.keymap.set('n', '<Leader>lt', vim.lsp.buf.type_definition, { noremap = true, desc = 'Type definition' })
 
-      vim.keymap.set(
-        'n',
-        '<Leader>ld',
-        function() pickers.lsp({ scope = 'definition' }) end,
-        { noremap = true, desc = 'Definition' }
-      )
-      vim.keymap.set(
-        'n',
-        '<Leader>lD',
-        function() pickers.lsp({ scope = 'declaration' }) end,
-        { noremap = true, desc = 'Declaration' }
-      )
-      vim.keymap.set(
-        'n',
-        '<Leader>lt',
-        function() pickers.lsp({ scope = 'type_definition' }) end,
-        { noremap = true, desc = 'Type definition' }
-      )
-      vim.keymap.set(
-        'n',
-        '<Leader>ls',
-        function() pickers.lsp({ scope = 'document_symbol' }) end,
-        { noremap = true, desc = 'Symbol (document)' }
-      )
-      vim.keymap.set(
-        'n',
-        '<Leader>lS',
-        function() pickers.lsp({ scope = 'workspace_symbol' }) end,
-        { noremap = true, desc = 'Symbol (workspace)' }
-      )
-      vim.keymap.set(
-        'n',
-        '<Leader>li',
-        function() pickers.lsp({ scope = 'implementation' }) end,
-        { noremap = true, desc = 'Implementation' }
-      )
-      vim.keymap.set(
-        'n',
-        '<Leader>lr',
-        function() pickers.lsp({ scope = 'references' }) end,
-        { noremap = true, desc = 'References' }
-      )
+      local ok, extra = pcall(require, 'mini.extra')
+      if ok then
+        local pickers = extra.pickers
+        vim.keymap.set(
+          'n',
+          '<Leader>ld',
+          function() pickers.lsp({ scope = 'definition' }) end,
+          { noremap = true, desc = 'Definition' }
+        )
+        vim.keymap.set(
+          'n',
+          '<Leader>lD',
+          function() pickers.lsp({ scope = 'declaration' }) end,
+          { noremap = true, desc = 'Declaration' }
+        )
+        vim.keymap.set(
+          'n',
+          '<Leader>lt',
+          function() pickers.lsp({ scope = 'type_definition' }) end,
+          { noremap = true, desc = 'Type definition' }
+        )
+        vim.keymap.set(
+          'n',
+          '<Leader>ls',
+          function() pickers.lsp({ scope = 'document_symbol' }) end,
+          { noremap = true, desc = 'Symbol (document)' }
+        )
+        vim.keymap.set(
+          'n',
+          '<Leader>lS',
+          function() pickers.lsp({ scope = 'workspace_symbol' }) end,
+          { noremap = true, desc = 'Symbol (workspace)' }
+        )
+        vim.keymap.set(
+          'n',
+          '<Leader>li',
+          function() pickers.lsp({ scope = 'implementation' }) end,
+          { noremap = true, desc = 'Implementation' }
+        )
+        vim.keymap.set(
+          'n',
+          '<Leader>lr',
+          function() pickers.lsp({ scope = 'references' }) end,
+          { noremap = true, desc = 'References' }
+        )
+      end
     end,
     desc = 'On LSP Attach',
   })
@@ -982,6 +950,7 @@ now_if_args(function()
     'hls',
     'jdtls',
     'kotlin_lsp',
+    -- 'lua_ls',
     'ocamllsp',
     'oxfmt',
     'oxlint',
