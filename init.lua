@@ -9,6 +9,8 @@ local function later(f) misc.safely('later', f) end
 
 local now_if_args = vim.fn.argc(-1) > 0 and now or later
 
+local gr = vim.api.nvim_create_augroup('init.lua', {})
+
 --- Define custom autocommand group and helper to create an autocommand.
 --- Autocommands are Neovim's way to define actions that are executed on events
 --- (like creating a buffer, setting an option, etc. `:help autocommand`).
@@ -36,25 +38,22 @@ local now_if_args = vim.fn.argc(-1) > 0 and now or later
 --- - pattern (`string|array?`) Pattern(s) to match literally `autocmd-pattern`.
 --- @return integer # Autocommand id (number)
 local function new_autocmd(event, opts)
-  return vim.api.nvim_create_autocmd(
-    event,
-    vim.tbl_extend('force', { group = vim.api.nvim_create_augroup('init.lua', {}) }, opts)
-  )
+  return vim.api.nvim_create_autocmd(event, vim.tbl_extend('force', { group = gr }, opts))
 end
 
--- -- Define custom `vim.pack.add()` hook helper. See `:h vim.pack-events`.
--- local function on_packchanged(plugin_name, kinds, callback, desc)
---   new_autocmd('PackChanged', {
---     pattern = '*',
---     callback = function(ev)
---       local name, kind = ev.data.spec.name, ev.data.kind
---       if not (name == plugin_name and vim.tbl_contains(kinds, kind)) then return end
---       if not ev.data.active then vim.cmd.packadd(plugin_name) end
---       callback()
---     end,
---     desc = desc,
---   })
--- end
+-- Define custom `vim.pack.add()` hook helper. See `:h vim.pack-events`.
+local function on_packchanged(plugin_name, kinds, callback, desc)
+  new_autocmd('PackChanged', {
+    pattern = '*',
+    callback = function(ev)
+      local name, kind = ev.data.spec.name, ev.data.kind
+      if not (name == plugin_name and vim.tbl_contains(kinds, kind)) then return end
+      if not ev.data.active then vim.cmd.packadd(plugin_name) end
+      callback()
+    end,
+    desc = desc,
+  })
+end
 
 -- local function on_event(ev, f) misc.safely('event:' .. ev, f) end
 
@@ -256,9 +255,9 @@ vim.keymap.set('n', '<Leader>tf', '<Cmd>tabnew %<CR>', { noremap = true, desc = 
 vim.keymap.set('n', '<Leader>tt', '<Cmd>tab terminal<CR>', { noremap = true, desc = 'Toggle terminal in tab' })
 
 vim.keymap.set('n', '<Leader>th', '<Cmd>tabmove -<CR>', { noremap = true, desc = 'Move tab left' })
-vim.keymap.set('n', '<Leader>tl', '<Cmd>tabmove +<CR>', { noremap = true, desc = 'Move tab left' })
-vim.keymap.set('n', '<Leader>ta', '<Cmd>tabmove 0<CR>', { noremap = true, desc = 'Move tab left' })
-vim.keymap.set('n', '<Leader>te', '<Cmd>tabmove $<CR>', { noremap = true, desc = 'Move tab left' })
+vim.keymap.set('n', '<Leader>tl', '<Cmd>tabmove +<CR>', { noremap = true, desc = 'Move tab right' })
+vim.keymap.set('n', '<Leader>ta', '<Cmd>tabmove 0<CR>', { noremap = true, desc = 'Move tab to start' })
+vim.keymap.set('n', '<Leader>te', '<Cmd>tabmove $<CR>', { noremap = true, desc = 'Move tab to end' })
 
 -- Readline like behavior
 vim.keymap.set('c', '<C-A>', '<Home>', { noremap = true, desc = 'Bol' })
@@ -848,12 +847,45 @@ end)
 
 now_if_args(function()
   add({
-    'https://github.com/romus204/tree-sitter-manager.nvim',
+    'https://github.com/nvim-treesitter/nvim-treesitter',
     'https://github.com/nvim-treesitter/nvim-treesitter-textobjects',
     'https://github.com/nvim-treesitter/nvim-treesitter-context',
   })
 
-  require('tree-sitter-manager').setup({ auto_install = true })
+  on_packchanged(
+    'nvim-treesitter',
+    { 'update' },
+    function() require('nvim-treesitter').update():wait() end,
+    ':TSUpdate'
+  )
+
+  new_autocmd('FileType', {
+    pattern = '*',
+    callback = function(args)
+      local lang = vim.treesitter.language.get_lang(args.match)
+      if not lang then return end
+
+      if pcall(vim.treesitter.start) then
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        vim.wo[0][0].foldmethod = 'expr'
+      elseif require('nvim-treesitter.parsers')[lang] then
+        vim.notify('Treesitter parser installing: ' .. lang)
+        local task = require('nvim-treesitter').install({ lang })
+        task:await(function(err)
+          vim.schedule(function()
+            if err then
+              vim.notify('Treesitter parser install failed (' .. lang .. ')', vim.log.levels.WARN)
+            else
+              vim.notify('Treesitter parser installed: ' .. lang)
+              pcall(vim.treesitter.start)
+            end
+          end)
+        end)
+      end
+    end,
+    desc = 'Treesitter for buffer',
+  })
 
   require('nvim-treesitter-textobjects').setup()
 
