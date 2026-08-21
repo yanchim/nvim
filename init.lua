@@ -107,7 +107,7 @@ vim.o.fillchars = 'eob: ,fold:╌'
 vim.o.listchars = 'tab:  ,extends:>,precedes:<,nbsp:.'
 
 -- Folds (see `:h fold-commands`, `:h zM`, `:h zR`, `:h zA`, `:h zj`)
-vim.o.foldlevel = 10 -- Fold nothing by default; set to 0 or 1 to fold
+vim.o.foldlevel = 99 -- Fold nothing by default; set to 0 or 1 to fold
 vim.o.foldmethod = 'indent' -- Fold based on indent level
 vim.o.foldnestmax = 10 -- Limit number of fold levels
 vim.o.foldtext = '' -- Show text under fold with its highlighting
@@ -127,8 +127,6 @@ vim.o.softtabstop = 2
 vim.o.tabstop = 8 -- Show tab as this number of spaces
 vim.o.virtualedit = 'block' -- Allow going past end of line in blockwise mode
 vim.o.clipboard = 'unnamedplus'
-
-vim.o.iskeyword = '@,48-57,_,192-255,-' -- Treat dash as `word` textobject part
 
 -- Pattern for a start of numbered list (used in `gw`). This reads as
 -- "Start of list item is: at least one special character (digit, -, +, *)
@@ -230,11 +228,6 @@ vim.keymap.set(
 )
 
 -- Window
-vim.keymap.set('n', '<M-j>', '<C-W>j', { noremap = true, desc = 'Move cursor to the downside window' })
-vim.keymap.set('n', '<M-k>', '<C-W>k', { noremap = true, desc = 'Move cursor to the upside window' })
-vim.keymap.set('n', '<M-h>', '<C-W>h', { noremap = true, desc = 'Move cursor to the leftside window' })
-vim.keymap.set('n', '<M-l>', '<C-W>l', { noremap = true, desc = 'Move cursor to the rightside window' })
-
 vim.keymap.set('n', '<C-X>0', '<C-W>q', { noremap = true, desc = 'Delete window' })
 vim.keymap.set('n', '<C-X>1', '<C-W>o', { noremap = true, desc = 'Delete other windows' })
 vim.keymap.set('n', '<C-X>2', '<C-W>s', { noremap = true, desc = 'Split window below' })
@@ -859,26 +852,46 @@ now_if_args(function()
     ':TSUpdate'
   )
 
+  local parser_waiters = {}
+
+  local function start_treesitter(buf, lang)
+    if not vim.api.nvim_buf_is_valid(buf) or not pcall(vim.treesitter.start, buf, lang) then return false end
+
+    vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+      vim.wo[win][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+      vim.wo[win][0].foldmethod = 'expr'
+    end
+    return true
+  end
+
   new_autocmd('FileType', {
     pattern = '*',
     callback = function(args)
       local lang = vim.treesitter.language.get_lang(args.match)
       if not lang then return end
 
-      if pcall(vim.treesitter.start) then
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-        vim.wo[0][0].foldmethod = 'expr'
-      elseif require('nvim-treesitter.parsers')[lang] then
+      if start_treesitter(args.buf, lang) then return end
+      if require('nvim-treesitter.parsers')[lang] then
+        if parser_waiters[lang] then
+          parser_waiters[lang][args.buf] = true
+          return
+        end
+
+        parser_waiters[lang] = { [args.buf] = true }
         vim.notify('Treesitter parser installing: ' .. lang)
         local task = require('nvim-treesitter').install({ lang })
         task:await(function(err)
           vim.schedule(function()
+            local waiters = parser_waiters[lang] or {}
+            parser_waiters[lang] = nil
             if err then
               vim.notify('Treesitter parser install failed (' .. lang .. ')', vim.log.levels.WARN)
             else
               vim.notify('Treesitter parser installed: ' .. lang)
-              pcall(vim.treesitter.start)
+              for buf in pairs(waiters) do
+                start_treesitter(buf, lang)
+              end
             end
           end)
         end)
@@ -902,71 +915,37 @@ now_if_args(function()
 
   new_autocmd('LspAttach', {
     pattern = '*',
-    callback = function()
+    callback = function(ev)
+      local function nmap(lhs, rhs, desc) vim.keymap.set('n', lhs, rhs, { buffer = ev.buf, desc = desc }) end
+
       -- Command
-      vim.keymap.set('n', '<Leader>lq', function() vim.cmd('lsp stop') end, { noremap = true, desc = 'Stop' })
+      nmap('<Leader>lq', function() vim.cmd('lsp stop') end, 'Stop')
       -- vim.keymap.set('n', '<Leader>lI', vim.cmd(LspInfo), { noremap = true, desc = 'Info' })
       -- vim.keymap.set('n', '<Leader>lL', vim.cmd(LspLog), { noremap = true, desc = 'Log' })
-      vim.keymap.set('n', '<Leader>lR', function() vim.cmd('lsp restart') end, { noremap = true, desc = 'Restart' })
+      nmap('<Leader>lR', function() vim.cmd('lsp restart') end, 'Restart')
 
-      vim.keymap.set('n', '<Leader>la', vim.lsp.buf.code_action, { noremap = true, desc = 'Action' })
-      vim.keymap.set('n', '<Leader>lD', vim.lsp.buf.declaration, { noremap = true, desc = 'Declaration' })
-      vim.keymap.set('n', '<Leader>ld', vim.lsp.buf.definition, { noremap = true, desc = 'Definition' })
-      vim.keymap.set('n', '<Leader>lf', vim.lsp.buf.format, { noremap = true, desc = 'Format' })
-      vim.keymap.set('n', '<Leader>lh', vim.lsp.buf.signature_help, { noremap = true, desc = 'Help' })
-      vim.keymap.set('n', '<Leader>li', vim.lsp.buf.implementation, { noremap = true, desc = 'Implementation' })
-      vim.keymap.set('n', '<Leader>lk', vim.lsp.buf.hover, { noremap = true, desc = 'Hover' })
-      vim.keymap.set('n', '<Leader>ln', vim.lsp.buf.rename, { noremap = true, desc = 'Rename' })
-      vim.keymap.set('n', '<Leader>lr', vim.lsp.buf.references, { noremap = true, desc = 'References' })
-      vim.keymap.set('n', '<Leader>lS', vim.lsp.buf.workspace_symbol, { noremap = true, desc = 'Symbol (workspace)' })
-      vim.keymap.set('n', '<Leader>ls', vim.lsp.buf.document_symbol, { noremap = true, desc = 'Symbol (document)' })
-      vim.keymap.set('n', '<Leader>lt', vim.lsp.buf.type_definition, { noremap = true, desc = 'Type definition' })
+      nmap('<Leader>la', vim.lsp.buf.code_action, 'Action')
+      nmap('<Leader>lD', vim.lsp.buf.declaration, 'Declaration')
+      nmap('<Leader>ld', vim.lsp.buf.definition, 'Definition')
+      nmap('<Leader>lh', vim.lsp.buf.signature_help, 'Help')
+      nmap('<Leader>li', vim.lsp.buf.implementation, 'Implementation')
+      nmap('<Leader>lk', vim.lsp.buf.hover, 'Hover')
+      nmap('<Leader>ln', vim.lsp.buf.rename, 'Rename')
+      nmap('<Leader>lr', vim.lsp.buf.references, 'References')
+      nmap('<Leader>lS', vim.lsp.buf.workspace_symbol, 'Symbol (workspace)')
+      nmap('<Leader>ls', vim.lsp.buf.document_symbol, 'Symbol (document)')
+      nmap('<Leader>lt', vim.lsp.buf.type_definition, 'Type definition')
 
       local ok, extra = pcall(require, 'mini.extra')
       if ok then
         local pickers = extra.pickers
-        vim.keymap.set(
-          'n',
-          '<Leader>ld',
-          function() pickers.lsp({ scope = 'definition' }) end,
-          { noremap = true, desc = 'Definition' }
-        )
-        vim.keymap.set(
-          'n',
-          '<Leader>lD',
-          function() pickers.lsp({ scope = 'declaration' }) end,
-          { noremap = true, desc = 'Declaration' }
-        )
-        vim.keymap.set(
-          'n',
-          '<Leader>lt',
-          function() pickers.lsp({ scope = 'type_definition' }) end,
-          { noremap = true, desc = 'Type definition' }
-        )
-        vim.keymap.set(
-          'n',
-          '<Leader>ls',
-          function() pickers.lsp({ scope = 'document_symbol' }) end,
-          { noremap = true, desc = 'Symbol (document)' }
-        )
-        vim.keymap.set(
-          'n',
-          '<Leader>lS',
-          function() pickers.lsp({ scope = 'workspace_symbol' }) end,
-          { noremap = true, desc = 'Symbol (workspace)' }
-        )
-        vim.keymap.set(
-          'n',
-          '<Leader>li',
-          function() pickers.lsp({ scope = 'implementation' }) end,
-          { noremap = true, desc = 'Implementation' }
-        )
-        vim.keymap.set(
-          'n',
-          '<Leader>lr',
-          function() pickers.lsp({ scope = 'references' }) end,
-          { noremap = true, desc = 'References' }
-        )
+        nmap('<Leader>ld', function() pickers.lsp({ scope = 'definition' }) end, 'Definition')
+        nmap('<Leader>lD', function() pickers.lsp({ scope = 'declaration' }) end, 'Declaration')
+        nmap('<Leader>lt', function() pickers.lsp({ scope = 'type_definition' }) end, 'Type definition')
+        nmap('<Leader>ls', function() pickers.lsp({ scope = 'document_symbol' }) end, 'Symbol (document)')
+        nmap('<Leader>lS', function() pickers.lsp({ scope = 'workspace_symbol' }) end, 'Symbol (workspace)')
+        nmap('<Leader>li', function() pickers.lsp({ scope = 'implementation' }) end, 'Implementation')
+        nmap('<Leader>lr', function() pickers.lsp({ scope = 'references' }) end, 'References')
       end
     end,
     desc = 'On LSP Attach',
@@ -988,9 +967,8 @@ now_if_args(function()
     'oxlint',
     'rust_analyzer',
     'tinymist',
+    'tsc',
     'ty',
-    'vtsls',
-    'vue_ls',
     'zls',
   })
 end)
@@ -1000,11 +978,6 @@ later(function()
 
   local conform = require('conform')
   conform.setup({
-    --- @type conform.DefaultFormatOpts
-    default_format_opts = {
-      -- Allow formatting from LSP server if no dedicated formatter is available
-      lsp_format = 'fallback',
-    },
     formatters = {
       ['google-java-format'] = {
         append_args = { '--aosp' },
@@ -1017,7 +990,7 @@ later(function()
       cpp = { 'clang-format' },
       csharp = { 'csharpier' },
       css = { 'oxfmt' },
-      docker = { 'dockerfmt' },
+      dockerfile = { 'dockerfmt' },
       fsharp = { 'fantomas' },
       go = { 'gofmt', 'golangci-lint' },
       haskell = { 'ormolu' },
