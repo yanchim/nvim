@@ -16,7 +16,7 @@ local gr = vim.api.nvim_create_augroup('init.lua', {})
 --- (like creating a buffer, setting an option, etc. `:help autocommand`).
 ---
 --- @see vim.api.nvim_del_autocmd
---- @param event vim.api.keyset.events|vim.api.keyset.events[] Event(s) that will trigger the handler (`callback` or `command`).
+--- @param event vim.api.keyset.events|vim.api.keyset.events[]
 --- @param opts vim.api.keyset.create_autocmd Options dict:
 --- - buffer (`integer?`) Buffer id for buffer-local autocommands `autocmd-buflocal`.
 ---   Not allowed with {pattern}.
@@ -146,26 +146,32 @@ new_autocmd('FileType', {
 })
 
 if vim.uv.os_uname().sysname == 'Windows_NT' then
-  vim.o.shell = vim.fn.executable('pwsh') == 1 and 'pwsh'
-    or vim.fn.executable('powershell') == 1 and 'powershell'
-    or vim.o.shell
+  local shell
+  if vim.fn.executable('pwsh') == 1 then
+    shell = 'pwsh'
+  elseif vim.fn.executable('powershell') == 1 then
+    shell = 'powershell'
+  end
 
-  vim.o.shellcmdflag = table.concat({
-    '-NoLogo',
-    '-NonInteractive',
-    '-ExecutionPolicy RemoteSigned',
-    '-Command',
-    [=[ [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();]=],
-    [=[$PSDefaultParameterValues['Out-File:Encoding']='utf8';]=],
-    [=[$PSStyle.OutputRendering='plaintext';]=],
-    [=[Remove-Alias -Force -ErrorAction SilentlyContinue tee;]=],
-  }, ' ')
+  if shell then
+    local shellcmdflag = {
+      '-NoLogo',
+      '-NonInteractive',
+      '-ExecutionPolicy RemoteSigned',
+      '-Command',
+      [=[ [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();]=],
+      [=[$PSDefaultParameterValues['Out-File:Encoding']='utf8';]=],
+    }
+    if shell == 'pwsh' then table.insert(shellcmdflag, [=[$PSStyle.OutputRendering='plaintext';]=]) end
+    table.insert(shellcmdflag, [=[Remove-Alias -Force -ErrorAction SilentlyContinue tee;]=])
 
-  vim.o.shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
-  vim.o.shellpipe = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
-
-  vim.o.shellquote = ''
-  vim.o.shellxquote = ''
+    vim.o.shell = shell
+    vim.o.shellcmdflag = table.concat(shellcmdflag, ' ')
+    vim.o.shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
+    vim.o.shellpipe = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
+    vim.o.shellquote = ''
+    vim.o.shellxquote = ''
+  end
 end
 
 -- https://vim-jp.org/vim-users-jp/2011/02/20/Hack-202.html
@@ -209,7 +215,10 @@ vim.keymap.set('n', '<LocalLeader>dd', function() vim.cmd('verbose pwd') end, { 
 
 local function explore_quickfix() vim.cmd(vim.fn.getqflist({ winid = true }).winid ~= 0 and 'cclose' or 'copen') end
 
-local function explore_locations() vim.cmd(vim.fn.getloclist(0, { winid = true }).winid ~= 0 and 'lclose' or 'lopen') end
+local function explore_locations()
+  local winid = vim.fn.getloclist(0, { winid = true }).winid
+  vim.cmd(winid ~= 0 and 'lclose' or 'lopen')
+end
 
 vim.keymap.set('n', '<LocalLeader>xq', explore_quickfix, { noremap = true, desc = 'Quickfix list' })
 vim.keymap.set('n', '<LocalLeader>xQ', explore_locations, { noremap = true, desc = 'Location list' })
@@ -845,12 +854,20 @@ now_if_args(function()
     'https://github.com/nvim-treesitter/nvim-treesitter-context',
   })
 
-  on_packchanged(
-    'nvim-treesitter',
-    { 'update' },
-    function() require('nvim-treesitter').update():wait() end,
-    ':TSUpdate'
-  )
+  local treesitter = require('nvim-treesitter')
+  local available_parsers = {}
+  local function refresh_available_parsers()
+    available_parsers = {}
+    for _, lang in ipairs(treesitter.get_available()) do
+      available_parsers[lang] = true
+    end
+  end
+  refresh_available_parsers()
+
+  on_packchanged('nvim-treesitter', { 'update' }, function()
+    treesitter.update():wait(300000)
+    refresh_available_parsers()
+  end, ':TSUpdate')
 
   local parser_waiters = {}
 
@@ -872,7 +889,7 @@ now_if_args(function()
       if not lang then return end
 
       if start_treesitter(args.buf, lang) then return end
-      if require('nvim-treesitter.parsers')[lang] then
+      if available_parsers[lang] then
         if parser_waiters[lang] then
           parser_waiters[lang][args.buf] = true
           return
@@ -880,7 +897,7 @@ now_if_args(function()
 
         parser_waiters[lang] = { [args.buf] = true }
         vim.notify('Treesitter parser installing: ' .. lang)
-        local task = require('nvim-treesitter').install({ lang })
+        local task = treesitter.install({ lang })
         task:await(function(err)
           vim.schedule(function()
             local waiters = parser_waiters[lang] or {}
@@ -1083,6 +1100,7 @@ later(
     add({
       { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' },
       'https://github.com/craftzdog/solarized-osaka.nvim',
+      'https://github.com/dalugm/jinlor.nvim',
       'https://github.com/ellisonleao/gruvbox.nvim',
       'https://github.com/folke/tokyonight.nvim',
       'https://github.com/olimorris/onedarkpro.nvim',
