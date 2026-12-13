@@ -1,0 +1,36 @@
+{
+  "shebang": {
+    "prefix": "bang",
+    "body": "#!/usr/bin/env ${0:bash}",
+    "description": "Insert a Bash shebang"
+  },
+  "if": {
+    "prefix": "if",
+    "body": ["if [[ ${1:condition} ]]; then", "\t${0}", "fi"],
+    "description": "Insert a Bash if statement"
+  },
+  "elseif": {
+    "prefix": "elif",
+    "body": ["elif [[ ${1:condition} ]]; then", "\t${0}"],
+    "description": "Add a Bash elif branch"
+  },
+  "for_i": {
+    "prefix": "for",
+    "body": [
+      "for ((${1:i} = 0; ${1:i} < ${0:10}; ${1:i}++)); do",
+      "\techo \"\\$${1:i}\"",
+      "done"
+    ],
+    "description": "Insert a Bash arithmetic for loop"
+  },
+  "while": {
+    "prefix": "while",
+    "body": ["while [[ ${1:condition} ]]; do", "\t${0}", "done"],
+    "description": "Insert a Bash while loop"
+  },
+  "until": {
+    "prefix": "until",
+    "body": ["until [[ ${1:condition} ]]; do", "\t${0}", "done"],
+    "description": "Insert a Bash until loop"
+  }
+}

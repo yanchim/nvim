@@ -9,7 +9,7 @@
       "\t);",
       "}"
     ],
-    "description": "build context"
+    "description": "Override build"
   },
   "did change dependencies": {
     "prefix": "dcd",
@@ -20,7 +20,7 @@
       "\t$0",
       "}"
     ],
-    "description": "didChangeDependencies"
+    "description": "Override didChangeDependencies"
   },
   "dispose": {
     "prefix": "dispose",
@@ -31,17 +31,17 @@
       "\t$0",
       "}"
     ],
-    "description": "dispose"
+    "description": "Override dispose"
   },
   "debugPrint": {
     "prefix": "debugprint",
     "body": "debugPrint($1)",
-    "description": "debug print in flutter"
+    "description": "Log a message with debugPrint"
   },
   "go router annotation": {
     "prefix": "gorouterannotation",
     "body": "@TypedGoRoute<${1:name}Route>(path: '$2')",
-    "description": "go router annotation"
+    "description": "Annotate a typed GoRouter route"
   },
   "go router build": {
     "prefix": "gorouterbuild",
@@ -53,7 +53,7 @@
       "\tWidget build(BuildContext context, GoRouterState state) => const ${2:screen}();",
       "}"
     ],
-    "description": "go router build"
+    "description": "Define a GoRouteData class"
   },
   "initState": {
     "prefix": "is",
@@ -64,12 +64,12 @@
       "\t$0",
       "}"
     ],
-    "description": "initState"
+    "description": "Override initState"
   },
   "setState": {
     "prefix": "ss",
     "body": ["setState(() {", "\t$0", "});"],
-    "description": "desc"
+    "description": "Update widget state with setState"
   },
   "stateful widget": {
     "prefix": "statefulwidget",
@@ -90,7 +90,7 @@
       "\t}",
       "}"
     ],
-    "description": "stateful widget"
+    "description": "Create a StatefulWidget"
   },
   "stateless widget": {
     "prefix": "statelesswidget",
@@ -106,7 +106,7 @@
       "\t}",
       "}"
     ],
-    "description": "consumer widget"
+    "description": "Create a StatelessWidget"
   },
   "consumer stateful widget": {
     "prefix": "consumerstatefulwidget",
@@ -127,7 +127,7 @@
       "\t}",
       "}"
     ],
-    "description": "consumer stateful widget"
+    "description": "Create a ConsumerStatefulWidget"
   },
   "consumer widget": {
     "prefix": "consumerwidget",
@@ -143,7 +143,7 @@
       "\t}",
       "}"
     ],
-    "description": "consumer widget"
+    "description": "Create a ConsumerWidget"
   },
   "hook consumer widget": {
     "prefix": "hookconsumerwidget",
@@ -159,7 +159,7 @@
       "\t}",
       "}"
     ],
-    "description": "hook consumer widget"
+    "description": "Create a HookConsumerWidget"
   },
   "hook widget": {
     "prefix": "hookwidget",
@@ -175,7 +175,7 @@
       "\t}",
       "}"
     ],
-    "description": "hook consumer widget"
+    "description": "Create a HookWidget"
   },
   "stateful hook widget": {
     "prefix": "statefulhookwidget",
@@ -196,7 +196,7 @@
       "\t}",
       "}"
     ],
-    "description": "stateful hook widget"
+    "description": "Create a StatefulHookWidget"
   },
   "stateful hook consumer widget": {
     "prefix": "statefulhookconsumerwidget",
@@ -217,7 +217,7 @@
       "\t}",
       "}"
     ],
-    "description": "stateful hook consumer widget"
+    "description": "Create a StatefulHookConsumerWidget"
   },
   "async riverpod class": {
     "prefix": "asyncriverpodclass",
@@ -228,7 +228,7 @@
       "\tFuture<${2:dynamic}> build() async => ${3:throw UnimplementedError()};",
       "}"
     ],
-    "description": "async riverpod class"
+    "description": "Define an async Riverpod provider class"
   },
   "async riverpod inline": {
     "prefix": "asyncriverpodinline",
@@ -236,7 +236,7 @@
       "@riverpod",
       "Future<${1:dynamic}> ${1:name}(${1:/(.*)/${1:/capitalize}/}Ref ref) async => ${3:throw UnimplementedError()};"
     ],
-    "description": "async riverpod inline"
+    "description": "Define an async Riverpod provider function"
   },
   "riverpod class": {
     "prefix": "riverpodclass",
@@ -247,7 +247,7 @@
       "\t${2:dynamic} build() => ${3:throw UnimplementedError()};",
       "}"
     ],
-    "description": "riverpod class"
+    "description": "Define a Riverpod provider class"
   },
   "riverpod inline": {
     "prefix": "riverpodinline",
@@ -255,46 +255,46 @@
       "@riverpod",
       "${1:dynamic} ${1:name}(${1:/(.*)/${1:/capitalize}/}Ref ref) => ${3:throw UnimplementedError()};"
     ],
-    "description": "async riverpod inline"
+    "description": "Define a Riverpod provider function"
   },
   "useCallback": {
     "prefix": "usecallback",
     "body": "final ${1:cachedFn} = useCallback(${2:fn}, [$0]);",
-    "description": "useCallback to cache a function"
+    "description": "Cache a callback with useCallback"
   },
   "useContext": {
     "prefix": "usecontext",
     "body": "final ${1:ctx} = useContext($2);",
-    "description": "useContext hook"
+    "description": "Read context with useContext"
   },
   "useEffect": {
     "prefix": "useeffect",
     "body": ["useEffect(() {", "\t$1", "}, [$2]);"],
-    "description": "useEffect hook"
+    "description": "Run an effect with useEffect"
   },
   "useMemoized": {
     "prefix": "usememoized",
     "body": "final ${1:memozied} = useMemoized(() => ${2:rst}, [$0]);",
-    "description": "useMemoized to cache a variable"
+    "description": "Cache a value with useMemoized"
   },
   "useReducer": {
     "prefix": "usereducer",
     "body": "const [${1:state}, ${2:dispatch}] = useReducer(${3:reducer}, ${4:args});",
-    "description": "useReducer hook"
+    "description": "Manage state with useReducer"
   },
   "useRef": {
     "prefix": "useref",
     "body": "final ${1:ref} = useRef($0);",
-    "description": "useRef hook"
+    "description": "Create a reference with useRef"
   },
   "useState": {
     "prefix": "usestate",
     "body": "final ${1:name} = useState(${2:initValue});",
-    "description": "useState to cache a state"
+    "description": "Manage state with useState"
   },
   "useValueChanged": {
     "prefix": "usevaluechanged",
     "body": ["useValueChanged(${1:value}, (_, __) {", "\t$0", "});"],
-    "description": "Insert useValueChanged"
+    "description": "Respond to changes with useValueChanged"
   }
 }

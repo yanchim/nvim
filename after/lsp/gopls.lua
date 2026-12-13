@@ -1,4 +1,4 @@
--- settings for gopls can be found in https://go.dev/gopls/settings
+-- See https://go.dev/gopls/settings for available options.
 ---@type vim.lsp.Config
 return {
   settings = {

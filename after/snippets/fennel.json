@@ -2,32 +2,32 @@
   "fn": {
     "prefix": "fn",
     "body": ["(fn ${1:name} [${2:params}]", "\t\"$3\"", "\t$0)"],
-    "description": "Create a function"
+    "description": "Define a function"
   },
   "for": {
     "prefix": "for",
     "body": "(for [i 1 10]\n($0))",
-    "description": "Create a for loop"
+    "description": "Insert a for loop"
   },
   "global": {
     "prefix": "global",
     "body": "(global $0)",
-    "description": "Create a global"
+    "description": "Declare a global variable"
   },
   "lambda": {
     "prefix": "lambda",
     "body": ["(lambda [$1]", "\t\"$3\"", "\t$0)"],
-    "description": "Create a anonymous function"
+    "description": "Define an anonymous function"
   },
   "let": {
     "prefix": "let",
     "body": ["(let [$1]", "\t$0)"],
-    "description": "Create a variable"
+    "description": "Bind local values with let"
   },
   "local": {
     "prefix": "local",
     "body": "(local ${1:name} ${2:value})",
-    "description": "Create a variable with local"
+    "description": "Declare a local variable"
   },
   "require": {
     "prefix": "require",
@@ -37,16 +37,16 @@
   "set table value": {
     "prefix": "tset",
     "body": "(tset ${1:tbl} ${2:value})",
-    "description": "Set a value in a table"
+    "description": "Update a table with tset"
   },
   "var": {
     "prefix": "var",
     "body": "(var ${1:name} ${2:value})",
-    "description": "Create a variable with var"
+    "description": "Declare a mutable variable"
   },
   "while": {
     "prefix": "while",
     "body": ["(while (${1:cond})", "\t$0)"],
-    "description": "Create a while loop"
+    "description": "Insert a while loop"
   }
 }

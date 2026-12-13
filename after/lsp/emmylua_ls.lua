@@ -12,73 +12,51 @@ local function get_luv_library()
   end
 end
 
-local workspace_library = {
-  -- Neovim's Lua modules and type annotations.
-  vim.fs.joinpath(vim.env.VIMRUNTIME, 'lua'),
-}
+local function libraries()
+  local runtime = vim.env.VIMRUNTIME --[[@as string]]
+  local paths = { vim.fs.joinpath(runtime, 'lua') }
+  local luv = get_luv_library()
+  if luv then table.insert(paths, luv) end
 
-local luv_library = get_luv_library()
-if luv_library then table.insert(workspace_library, luv_library) end
-
--- Add every installed plugin as a separate library root. Combined with the
--- `lua/?.lua` require pattern below, this maps `lua/mini/pick.lua` to
--- `require('mini.pick')` while keeping inactive plugins available for types.
-local site_pack = vim.fs.joinpath(vim.fn.stdpath('data'), 'site', 'pack')
-for _, kind in ipairs({ 'start', 'opt' }) do
-  local pattern = vim.fs.joinpath(site_pack, '*', kind, '*')
-  for _, library in ipairs(vim.fn.glob(pattern, false, true)) do
-    if vim.uv.fs_stat(vim.fs.joinpath(library, 'lua')) then table.insert(workspace_library, library) end
+  -- Scan plugin roots so EmmyLua can resolve modules before the plugins load.
+  local site_pack = vim.fs.joinpath(vim.fn.stdpath('data'), 'site', 'pack')
+  for _, kind in ipairs({ 'start', 'opt' }) do
+    local pattern = vim.fs.joinpath(site_pack, '*', kind, '*')
+    for _, library in ipairs(vim.fn.glob(pattern, false, true)) do
+      if vim.uv.fs_stat(vim.fs.joinpath(library, 'lua')) then table.insert(paths, library) end
+    end
   end
+  return paths
 end
 
 ---@type vim.lsp.Config
 return {
-  capabilities = {
-    -- Watching the whole plugin directory can exceed macOS' file descriptor
-    -- limit. The files are still indexed; only live filesystem watching is off.
-    workspace = { didChangeWatchedFiles = { dynamicRegistration = false } },
-  },
-  on_init = function(client)
-    -- If the workspace has its own emmylua_ls/lua_ls config file, defer to it.
-    if client.workspace_folders then
-      local path = client.workspace_folders[1].name
-      if
-        path ~= vim.fn.stdpath('config')
-        and (vim.uv.fs_stat(path .. '/.emmyrc.json') or vim.uv.fs_stat(path .. '/.luarc.json'))
-      then
-        client.config.settings = {}
+  before_init = function(params, config)
+    -- File watchers can trigger `EMFILE` on macOS even in small workspaces.
+    local workspace = params.capabilities.workspace
+    if vim.fn.has('mac') == 1 and workspace and workspace.didChangeWatchedFiles then
+      workspace.didChangeWatchedFiles.dynamicRegistration = false
+    end
+    local root = config.root_dir
+    if not root then return end
+    for _, name in ipairs({ '.emmyrc.json', '.emmyrc.lua', '.luarc.json', '.luarc.jsonc' }) do
+      if vim.uv.fs_stat(vim.fs.joinpath(root, name)) then
+        config.settings = {}
+        return
       end
     end
-  end,
-  on_attach = function(client)
-    -- Reduce very long list of triggers for better 'mini.completion' experience
-    client.server_capabilities.completionProvider.triggerCharacters = {
-      '.',
-      ':',
-      '#',
-      '(',
-    }
+    local path = vim.uv.fs_realpath(root)
+    if not path or path ~= vim.uv.fs_realpath(vim.fn.stdpath('config')) then return end
 
-    -- Use this function to define buffer-local mappings and behavior that depend
-    -- on attached client or only makes sense if there is language server attached.
-  end,
-  settings = {
-    emmylua = {
-      -- Tell the server which Lua you're using (usually LuaJIT, for Neovim).
-      runtime = {
-        version = 'LuaJIT',
-        requirePattern = {
-          '?.lua',
-          '?/init.lua',
-          'lua/?.lua',
-          'lua/?/init.lua',
+    config.settings = vim.tbl_deep_extend('force', config.settings or {}, {
+      emmylua = {
+        runtime = {
+          version = 'LuaJIT',
+          requirePattern = { '?.lua', '?/init.lua', 'lua/?.lua', 'lua/?/init.lua' },
         },
+        diagnostics = { globals = { 'vim' } },
+        workspace = { library = libraries() },
       },
-      diagnostics = { globals = { 'vim' } },
-      -- Make the server aware of Neovim runtime files.
-      workspace = {
-        library = workspace_library,
-      },
-    },
-  },
+    })
+  end,
 }

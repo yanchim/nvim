@@ -1,11 +1,13 @@
 {
   "function": {
     "prefix": "fn",
-    "body": ["fn ${1:type} ${2:name}($3)", "{", "\t$0", "}"]
+    "body": ["fn ${1:type} ${2:name}($3)", "{", "\t$0", "}"],
+    "description": "Define a function"
   },
   "macro": {
     "prefix": "macro",
-    "body": ["macro ${1:name}($2)", "{", "\t$0", "}"]
+    "body": ["macro ${1:name}($2)", "{", "\t$0", "}"],
+    "description": "Define a macro"
   },
   "c function": {
     "prefix": "cfn",
@@ -14,7 +16,8 @@
       "{",
       "\t${0}",
       "}"
-    ]
+    ],
+    "description": "Declare an external C function"
   },
   "switch statement": {
     "prefix": "switch",
@@ -26,19 +29,23 @@
       "default:",
       "\t$0",
       "}"
-    ]
+    ],
+    "description": "Insert a switch statement"
   },
   "do": {
     "prefix": "do",
-    "body": ["do", "{", "\t$0", "};"]
+    "body": ["do", "{", "\t$0", "};"],
+    "description": "Insert a do block"
   },
   "if statement": {
     "prefix": "if",
-    "body": ["if (${1:expr})", "{", "\t${0}", "}"]
+    "body": ["if (${1:expr})", "{", "\t${0}", "}"],
+    "description": "Insert an if statement"
   },
   "for": {
     "prefix": "for",
-    "body": ["for ($1)", "{", "\t${0}", "}"]
+    "body": ["for ($1)", "{", "\t${0}", "}"],
+    "description": "Insert a for loop"
   },
   "foreach": {
     "prefix": "foreach",
@@ -47,22 +54,27 @@
       "{",
       "\t${0}",
       "}"
-    ]
+    ],
+    "description": "Iterate over indexed values"
   },
   "while": {
     "prefix": "while",
-    "body": ["while ($1)", "{", "\t${0}", "}"]
+    "body": ["while ($1)", "{", "\t${0}", "}"],
+    "description": "Insert a while loop"
   },
   "struct definition": {
     "prefix": "struct",
-    "body": ["struct ${1:name}", "{", "\t$0", "}"]
+    "body": ["struct ${1:name}", "{", "\t$0", "}"],
+    "description": "Define a struct"
   },
   "enum definition": {
     "prefix": "enum",
-    "body": ["enum ${1:name}", "{", "\t$0", "}"]
+    "body": ["enum ${1:name}", "{", "\t$0", "}"],
+    "description": "Define an enum"
   },
   "union definition": {
     "prefix": "union",
-    "body": ["union ${1:name}", "{", "\t$0", "}"]
+    "body": ["union ${1:name}", "{", "\t$0", "}"],
+    "description": "Define a union"
   }
 }

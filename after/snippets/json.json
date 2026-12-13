@@ -10,6 +10,6 @@
       "\t\"description\": \"${4:desc}\"",
       "},"
     ],
-    "description": "$1"
+    "description": "Define a snippet"
   }
 }

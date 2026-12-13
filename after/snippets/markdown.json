@@ -2,52 +2,52 @@
   "header 1": {
     "prefix": "h1",
     "body": ["# ${0}"],
-    "description": "Add header level 1"
+    "description": "Insert a level 1 heading"
   },
   "header 2": {
     "prefix": "h2",
     "body": ["## ${0}"],
-    "description": "Add header level 2"
+    "description": "Insert a level 2 heading"
   },
   "header 3": {
     "prefix": "h3",
     "body": ["### ${0}"],
-    "description": "Add header level 3"
+    "description": "Insert a level 3 heading"
   },
   "header 4": {
     "prefix": "h4",
     "body": ["#### ${0}"],
-    "description": "Add header level 4"
+    "description": "Insert a level 4 heading"
   },
   "header 5": {
     "prefix": "h5",
     "body": ["##### ${0}"],
-    "description": "Add header level 5"
+    "description": "Insert a level 5 heading"
   },
   "header 6": {
     "prefix": "h6",
     "body": ["###### ${0}"],
-    "description": "Add header level 6"
+    "description": "Insert a level 6 heading"
   },
   "Links": {
     "prefix": ["l", "link"],
     "body": ["[${1:text}](${2:url})"],
-    "description": "Add links"
+    "description": "Insert a link"
   },
   "URLS": {
     "prefix": ["u", "url"],
     "body": ["<${1}>"],
-    "description": "Add urls"
+    "description": "Insert an autolink"
   },
   "Images": {
     "prefix": ["img", "image"],
     "body": ["![${1:alt text}](${2:path} \"${3:title}\")"],
-    "description": "Add images"
+    "description": "Insert an image"
   },
   "Insert strikethrough": {
     "prefix": "strikethrough",
     "body": "~~${1}~~",
-    "description": "Insert strikethrough"
+    "description": "Strike through text"
   },
   "Insert bold text": {
     "prefix": ["bold", "b"],
@@ -62,41 +62,41 @@
   "Insert bold and italic text": {
     "prefix": ["bold and italic", "bi"],
     "body": "***${1}***",
-    "description": "Insert bold and italic text"
+    "description": "Insert bold italic text"
   },
   "Insert quoted text": {
     "prefix": "quote",
     "body": "> ${1}",
-    "description": "Insert quoted text"
+    "description": "Insert a block quote"
   },
   "Insert code": {
     "prefix": "code",
     "body": "`${1}`",
-    "description": "Insert code"
+    "description": "Insert inline code"
   },
   "Insert code block": {
     "prefix": "codeblock",
     "body": ["```${1:language}", "$0", "```"],
-    "description": "Insert fenced code block"
+    "description": "Insert a fenced code block"
   },
   "Insert horizontal rule": {
     "prefix": "horizontal rule",
     "body": "----------\n",
-    "description": "Insert horizontal rule"
+    "description": "Insert a horizontal rule"
   },
   "Insert task list": {
     "prefix": "task",
     "body": ["- [${1| ,x|}] ${2:text}", "${0}"],
-    "description": "Insert task list"
+    "description": "Insert a task list item"
   },
   "Insert subscript": {
     "prefix": "sub",
     "body": ["${1}<sub>${0}"],
-    "description": "Create a subscript."
+    "description": "Insert a subscript"
   },
   "Insert superscript": {
     "prefix": "sup",
     "body": ["${1}<sup>${0}"],
-    "description": "Create a superscript."
+    "description": "Insert a superscript"
   }
 }

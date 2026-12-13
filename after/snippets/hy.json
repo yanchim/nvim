@@ -2,12 +2,12 @@
   "cond": {
     "prefix": "cond",
     "body": ["(cond", "\t${1:pred}", "\t\t$2", "\tTrue", "\t\t$3)"],
-    "description": "Access a range of elements in an ordered structure"
+    "description": "Match conditions with cond"
   },
   "cut": {
     "prefix": "cut",
     "body": "(cut ${1:var} ${2:range})",
-    "description": "Access a range of elements in an ordered structure"
+    "description": "Slice a sequence with cut"
   },
   "defclass": {
     "prefix": "defclass",
@@ -16,71 +16,71 @@
       "\t(defn __init__ [self$3]",
       "\t\t$0))"
     ],
-    "description": "defclass"
+    "description": "Define a class"
   },
   "defn": {
     "prefix": "defn",
     "body": ["(defn ${1:name} [$2]", "\t\"${3:doc}\"", "\t$0)"],
-    "description": "defn"
+    "description": "Define a function"
   },
   "do": {
     "prefix": "do",
     "body": ["(do", "\t$0)"],
-    "description": "Combine several forms into one, returning the last"
+    "description": "Group expressions with do"
   },
   "fn": {
     "prefix": "fn",
     "body": "(fn [$1] $0)",
-    "description": "defn"
+    "description": "Define an anonymous function"
   },
   "for": {
     "prefix": "for",
     "body": ["(for [$1]", "\t$0)"],
-    "description": "For loop"
+    "description": "Insert a for loop"
   },
   "lfor": {
     "prefix": "lfor",
     "body": "(lfor ${1:var} ${2:list} $0",
-    "description": "For loop which returns a list"
+    "description": "Create a list comprehension"
   },
   "get": {
     "prefix": "get",
     "body": "(get ${1:name} ${2:0})",
-    "description": "Code snippet for set statement"
+    "description": "Get an item by key or index"
   },
   "if": {
     "prefix": "if",
     "body": ["(if (${1:pred})", "\t${2:then}", "\t${3:else})"],
-    "description": "Code snippet for an if statement"
+    "description": "Insert an if expression"
   },
   "import": {
     "prefix": "import",
     "body": "(import $1)",
-    "description": "import"
+    "description": "Import a module"
   },
   "print": {
     "prefix": "print",
     "body": "(print $1)",
-    "description": "Code snippet for print statement"
+    "description": "Print a value"
   },
   "require": {
     "prefix": "require",
     "body": "(require $1)",
-    "description": "require"
+    "description": "Require a macro module"
   },
   "set": {
     "prefix": "set",
     "body": "(set ${1:var})",
-    "description": "Code snippet for set statement"
+    "description": "Create a set"
   },
   "setv": {
     "prefix": "setv",
     "body": "(setv ${1:name} ${2:value})",
-    "description": "Code snippet for set variable statement"
+    "description": "Assign a value with setv"
   },
   "while": {
     "prefix": "while",
     "body": ["(while ${1:pred}", "\t$0)"],
-    "description": "While loop"
+    "description": "Insert a while loop"
   }
 }

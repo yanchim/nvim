@@ -1,15 +1,18 @@
 {
   "sleep": {
     "prefix": "sleep",
-    "body": "await new Promise((r) => setTimeout(r, $0))"
+    "body": "await new Promise((r) => setTimeout(r, $0))",
+    "description": "Wait for a timeout"
   },
   "forEach": {
     "prefix": "foreach",
-    "body": ["${1:collection}.forEach((${2:elem}) => {", "\t$0", "})"]
+    "body": ["${1:collection}.forEach((${2:elem}) => {", "\t$0", "})"],
+    "description": "Run a callback for each element"
   },
   "map": {
     "prefix": "map",
-    "body": ["${1:collection}.map((${2:elem}) => {", "\t$0", "})"]
+    "body": ["${1:collection}.map((${2:elem}) => {", "\t$0", "})"],
+    "description": "Map each element to a new value"
   },
   "reduce": {
     "prefix": "reduce",
@@ -17,71 +20,88 @@
       "${1:collection}.reduce((${2:prev}, ${3:curr}) => {",
       "\t$0",
       "}${4:, initial})"
-    ]
+    ],
+    "description": "Reduce a collection to a single value"
   },
   "filter": {
     "prefix": "filter",
-    "body": ["${1:collection}.filter((${2:elem}) => {", "\t$0", "})"]
+    "body": ["${1:collection}.filter((${2:elem}) => {", "\t$0", "})"],
+    "description": "Filter a collection"
   },
   "find": {
     "prefix": "find",
-    "body": ["${1:collection}.find((${2:elem}) => {", "\t$0", "})"]
+    "body": ["${1:collection}.find((${2:elem}) => {", "\t$0", "})"],
+    "description": "Find the first matching element"
   },
   "every": {
     "prefix": "every",
-    "body": ["${1:collection}.every((${2:elem}) => {", "\t$0", "})"]
+    "body": ["${1:collection}.every((${2:elem}) => {", "\t$0", "})"],
+    "description": "Check whether every element matches"
   },
   "some": {
     "prefix": "some",
-    "body": ["${1:collection}.some((${2:elem}) => {", "\t$0", "})"]
+    "body": ["${1:collection}.some((${2:elem}) => {", "\t$0", "})"],
+    "description": "Check whether any element matches"
   },
   "immediately-invoked function expression": {
     "prefix": "iife",
-    "body": ["(function (${1:arguments}) {", "\t${0}", "})(${2})"]
+    "body": ["(function (${1:arguments}) {", "\t${0}", "})(${2})"],
+    "description": "Invoke a function immediately"
   },
   "console.assert": {
     "prefix": "ca",
-    "body": "console.assert($1)"
+    "body": "console.assert($1)",
+    "description": "Assert a condition with console.assert"
   },
   "console.clear": {
     "prefix": "cc",
-    "body": "console.clear()"
+    "body": "console.clear()",
+    "description": "Clear the console"
   },
   "console.debug": {
     "prefix": "cd",
-    "body": "console.debug($1)"
+    "body": "console.debug($1)",
+    "description": "Log a debug message"
   },
   "console.info": {
     "prefix": "ci",
-    "body": "console.info($1)"
+    "body": "console.info($1)",
+    "description": "Log an informational message"
   },
   "console.log": {
     "prefix": "cl",
-    "body": "console.log($1)"
+    "body": "console.log($1)",
+    "description": "Log a value"
   },
   "console.table": {
     "prefix": "ct",
-    "body": "console.table($1)"
+    "body": "console.table($1)",
+    "description": "Display data as a table"
   },
   "console.log a variable": {
     "prefix": "cv",
-    "body": "console.log('$1:', $1)"
+    "body": "console.log('$1:', $1)",
+    "description": "Log a variable with its name"
   },
   "console.error": {
     "prefix": "ce",
-    "body": "console.error($1)"
+    "body": "console.error($1)",
+    "description": "Log an error"
   },
   "console.warn": {
     "prefix": "cw",
-    "body": "console.warn($1)"
+    "body": "console.warn($1)",
+    "description": "Log a warning"
   },
   "JSON.stringify()": {
     "prefix": "js",
-    "body": "JSON.stringify($1)"
+    "body": "JSON.stringify($1)",
+    "description": "Serialize a value with JSON.stringify"
   },
   "JSON.parse()": {
     "prefix": "jp",
-    "body": "JSON.parse($1)"
+    "body": "JSON.parse($1)",
+    "description": "Parse a string with JSON.parse"
   },
   "prototype method": {
     "prefix": "proto",
@@ -89,32 +109,38 @@
       "${1:Class}.prototype.${2:method} = (${3:args}) => {",
       "\t${0}",
       "}"
-    ]
+    ],
+    "description": "Define a prototype method"
   },
   "Object.assign": {
     "prefix": "oa",
-    "body": "Object.assign(${1:dest}, ${2:source})"
+    "body": "Object.assign(${1:dest}, ${2:source})",
+    "description": "Copy properties with Object.assign"
   },
   "Object.create": {
     "prefix": "oc",
-    "body": "Object.create(${1:obj})"
+    "body": "Object.create(${1:obj})",
+    "description": "Create an object with a prototype"
   },
   "Object.entries": {
     "prefix": "oe",
-    "body": "Object.entries(${1:obj})"
+    "body": "Object.entries(${1:obj})",
+    "description": "List key-value pairs with Object.entries"
   },
   "Object.keys": {
     "prefix": "ok",
-    "body": "Object.keys(${1:obj})"
+    "body": "Object.keys(${1:obj})",
+    "description": "List keys with Object.keys"
   },
   "Object.values": {
     "prefix": "ov",
-    "body": "Object.values(${1:obj})"
+    "body": "Object.values(${1:obj})",
+    "description": "List values with Object.values"
   },
   "For": {
     "prefix": "for",
     "body": ["for ($1) {", "\t$0", "}"],
-    "description": "For Loop"
+    "description": "Insert a for loop"
   },
   "For-In": {
     "prefix": "forin",
@@ -125,52 +151,52 @@
       "\t}",
       "}"
     ],
-    "description": "For-In Loop"
+    "description": "Iterate over own properties with for-in"
   },
   "For-Of": {
     "prefix": "forof",
     "body": ["for (const ${1:iterator} of ${2:collection}) {", "\t${0}", "}"],
-    "description": "For-Of Loop"
+    "description": "Iterate over values with for-of"
   },
   "Function": {
     "prefix": "fn",
     "body": ["function ${1:name}($2) {", "\t$0", "}"],
-    "description": "Function Statement"
+    "description": "Define a function"
   },
   "If": {
     "prefix": "if",
     "body": ["if (${1:cond}) {", "\t$0", "}"],
-    "description": "If Statement"
+    "description": "Insert an if statement"
   },
   "New": {
     "prefix": "new",
     "body": ["const ${1:name} = new ${2:Class}(${3:arguments})"],
-    "description": "New Statement"
+    "description": "Create a class instance"
   },
   "Switch": {
     "prefix": "switch",
     "body": ["switch (${1:key}) {", "\t$0", "}"],
-    "description": "Switch Statement"
+    "description": "Insert a switch statement"
   },
   "While": {
     "prefix": "while",
     "body": ["while (${1:condition}) {", "\t$0", "}"],
-    "description": "While Statement"
+    "description": "Insert a while loop"
   },
   "Do-While": {
     "prefix": "dowhile",
     "body": ["do {", "\t$0", "} while (${1:condition})"],
-    "description": "Do-While Statement"
+    "description": "Insert a do-while loop"
   },
   "setInterval": {
     "prefix": "siv",
     "body": ["setInterval(() => {", "\t$0", "}, ${1:interval})"],
-    "description": "Set Interval Function"
+    "description": "Schedule a repeating callback with setInterval"
   },
   "setTimeout": {
     "prefix": "sto",
     "body": ["setTimeout(() => {", "\t$0", "}, ${1:timeout})"],
-    "description": "Set Timeout Function"
+    "description": "Schedule a callback with setTimeout"
   },
   "Try-Catch": {
     "prefix": "trycatch",
@@ -183,6 +209,6 @@
       "\t$0",
       "}"
     ],
-    "description": "Try-Catch Statement"
+    "description": "Insert a try-catch-finally block"
   }
 }

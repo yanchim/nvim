@@ -2,7 +2,7 @@
   "createt": {
     "prefix": "createt",
     "body": ["CREATE TABLE ${1:tableName} (", "\t${2:attribute(s)}", ");"],
-    "description": "Create regular table"
+    "description": "Create a table"
   },
   "createti": {
     "prefix": "createti",
@@ -11,17 +11,17 @@
       "\t${2:attribute(s)}",
       ");"
     ],
-    "description": "Create table with conditional"
+    "description": "Create a table if missing"
   },
   "created": {
     "prefix": "created",
     "body": ["CREATE DATABASE ${1:name};"],
-    "description": "Create regular table"
+    "description": "Create a database"
   },
   "createdi": {
     "prefix": "createdi",
     "body": ["CREATE DATABASE IF NOT EXISTS ${1:name};"],
-    "description": "Create table with conditional"
+    "description": "Create a database if missing"
   },
   "insert": {
     "prefix": "insert",
@@ -30,47 +30,47 @@
       "\t${2:attribute(s)}",
       ") VALUES ( ${3:values} )"
     ],
-    "description": "Insert value(s)"
+    "description": "Insert a row"
   },
   "dropt": {
     "prefix": "dropt",
     "body": ["DROP TABLE ${1:tableName};"],
-    "description": "Drop table"
+    "description": "Drop a table"
   },
   "dropd": {
     "prefix": "dropd",
     "body": ["DROP DATABASE ${1:dbName};"],
-    "description": "Drop database"
+    "description": "Drop a database"
   },
   "dropti": {
     "prefix": "dropti",
     "body": ["DROP TABLE IF EXISTS ${1:tableName};"],
-    "description": "Drop table with conditional"
+    "description": "Drop a table if it exists"
   },
   "dropdi": {
     "prefix": "dropdi",
     "body": ["DROP DATABASE IF EXISTS ${1:dbName};"],
-    "description": "Drop database with conditional"
+    "description": "Drop a database if it exists"
   },
   "showt": {
     "prefix": "showt",
     "body": ["SHOW TABLES;"],
-    "description": "Show tables"
+    "description": "List tables"
   },
   "showd": {
     "prefix": "showd",
     "body": ["SHOW DATABASES;"],
-    "description": "Show databases"
+    "description": "List databases"
   },
   "select": {
     "prefix": "select",
     "body": ["SELECT ${1:attribute(s)} FROM ${2:tableName};"],
-    "description": "Regular select"
+    "description": "Select rows"
   },
   "selectd": {
     "prefix": "selectd",
     "body": ["SELECT DISTINCT ${1:attribute(s)}", "\tFROM ${2:tableName};"],
-    "description": "Select Distinct"
+    "description": "Select distinct rows"
   },
   "selectw": {
     "prefix": "selectw",
@@ -79,7 +79,7 @@
       "\tFROM ${2:tableName}",
       "\tWHERE ${3:condition};"
     ],
-    "description": "Select with condition"
+    "description": "Filter rows with WHERE"
   },
   "selector": {
     "prefix": "selector",
@@ -88,7 +88,7 @@
       "\tFROM ${2:tableName}",
       "\tORDER BY ${3:attribute(s)} ${4:ASC|DESC};"
     ],
-    "description": "Select with order"
+    "description": "Sort rows with ORDER BY"
   },
   "updatet": {
     "prefix": "updatet",
@@ -97,22 +97,22 @@
       "\tSET ${2:attribute(s)}",
       "\tWHERE ${3:condition};"
     ],
-    "description": "Update table"
+    "description": "Update matching rows"
   },
   "delete": {
     "prefix": "delete",
     "body": ["DELETE FROM ${1:tableName}", "\tWHERE ${3:condition};"],
-    "description": "Delete records"
+    "description": "Delete matching rows"
   },
   "altert": {
     "prefix": "altert",
     "body": ["ALTER TABLE ${1:tableName}", "\t ${2:intructions};"],
-    "description": "Alter table"
+    "description": "Alter a table"
   },
   "alterad": {
     "prefix": "alterad",
     "body": ["ALTER TABLE ${1:tableName}", "\tADD COLUMN ${2:col_name};"],
-    "description": "Alter table - Add column"
+    "description": "Add a column"
   },
   "alteraf": {
     "prefix": "alteraf",
@@ -121,7 +121,7 @@
       "\tADD COLUMN ${2:col_name}",
       "\tAFTER ${5:col_name};"
     ],
-    "description": "Alter table - Add column after"
+    "description": "Add a column after another column"
   },
   "alterdb": {
     "prefix": "alterdb",
@@ -130,7 +130,7 @@
       "\tCHARACTER SET ${2:charset}",
       "\tCOLLATE ${3:utf8_unicode_ci};"
     ],
-    "description": "Alter database"
+    "description": "Change the database character set"
   },
   "ijoin": {
     "prefix": "ijoin",
@@ -140,7 +140,7 @@
       "\tINNER JOIN ${3:tableName2}",
       "\tON ${4:match};"
     ],
-    "description": "Inner Join"
+    "description": "Join tables with INNER JOIN"
   },
   "rjoin": {
     "prefix": "rjoin",
@@ -150,7 +150,7 @@
       "\tRIGHT JOIN ${3:tableName2}",
       "\tON ${4:match};"
     ],
-    "description": "Right Join"
+    "description": "Join tables with RIGHT JOIN"
   },
   "ljoin": {
     "prefix": "ljoin",
@@ -160,7 +160,7 @@
       "\tLEFT JOIN ${3:tableName2}",
       "\tON ${4:match};"
     ],
-    "description": "Left Join"
+    "description": "Join tables with LEFT JOIN"
   },
   "fjoin": {
     "prefix": "fjoin",
@@ -171,7 +171,7 @@
       "\tON ${4:match}",
       "\tWHERE ${5:condition};"
     ],
-    "description": "Full Join"
+    "description": "Join tables with FULL JOIN"
   },
   "union": {
     "prefix": "union",
@@ -180,7 +180,7 @@
       "UNION",
       "SELECT ${3:attribute(s)} FROM ${4:tableName2};"
     ],
-    "description": "Regular union"
+    "description": "Combine results with UNION"
   },
   "uniona": {
     "prefix": "uniona",
@@ -189,7 +189,7 @@
       "UNION ALL",
       "SELECT ${3:attribute(s)} FROM ${4:tableName2};"
     ],
-    "description": "All union"
+    "description": "Combine results with UNION ALL"
   },
   "groupb": {
     "prefix": "groupb",
@@ -198,12 +198,12 @@
       "\tFROM ${2:tableName}",
       "\tGROUP BY ${3:attribute(s)};"
     ],
-    "description": "Group by"
+    "description": "Group rows with GROUP BY"
   },
   "bakupd": {
     "prefix": "bakupd",
     "body": ["BACKUP DATABASE ${1:dbName}", "\tTO DISK ${2:filepath};"],
-    "description": "Backup database"
+    "description": "Back up a database"
   },
   "bakupdw": {
     "prefix": "bakupdw",
@@ -212,24 +212,24 @@
       "\tTO DISK ${2:filepath}",
       "\tWITH ${3:DIFERENTIAL};"
     ],
-    "description": "Differential backup database"
+    "description": "Create a differential backup"
   },
   "primaryk": {
     "prefix": "primaryk",
     "body": ["PRIMARY KEY(${1:attribute})"],
-    "description": "Primary Key"
+    "description": "Define a primary key"
   },
   "primarykc": {
     "prefix": "primarykc",
     "body": ["CONSTRAINT ${1:attribute} PRIMARY KEY(${2:attribute(s)})"],
-    "description": "Constraint Primary Key"
+    "description": "Name a primary key constraint"
   },
   "foreingk": {
     "prefix": "foreingk",
     "body": [
       "FOREIGN KEY(${1:attribute}) REFERENCES ${2:tableName}(${3:attribute})"
     ],
-    "description": "Foreign Key"
+    "description": "Define a foreign key"
   },
   "foreingkc": {
     "prefix": "foreingkc",
@@ -237,26 +237,26 @@
       "CONSTRAINT ${1:attribute} FOREIGN KEY (${2:attribute(s)})",
       "\tREFERENCES ${3:tableName}(${4:attribute})"
     ],
-    "description": "Constraint foreign Key"
+    "description": "Name a foreign key constraint"
   },
   "check": {
     "prefix": "check",
     "body": ["CHECK ( ${1:condition} )"],
-    "description": "Check"
+    "description": "Add a check constraint"
   },
   "creteuser": {
     "prefix": "createuser",
     "body": "CREATE USER '${1:username}'@'${2:localhost}' IDENTIFIED BY '${3:password}';",
-    "description": "Create User"
+    "description": "Create a user"
   },
   "deleteuser": {
     "prefix": "deleteuser",
     "body": "DELETE FROM mysql.user WHERE user = '${1:userName}';",
-    "description": "Delete user"
+    "description": "Delete a user"
   },
   "grantuser": {
     "prefix": "grantuser",
     "body": "GRANT ALL PRIVILEGES ON ${1:db}.${2:tb} TO '${3:user_name}'@'${4:localhost}';",
-    "description": "Grant privileges"
+    "description": "Grant privileges to a user"
   }
 }

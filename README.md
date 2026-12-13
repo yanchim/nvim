@@ -4,14 +4,14 @@
 
 # Neovim configuration
 
-Require latest stable neovim release, based on lua.
+Requires Neovim 0.13.0 or later and Git.
 
 ## INSTALL
 
-For unix
+For Unix
 
-    git clone https://github.com/yanchim/nvim.git $HOME/.config/nvim
+    git clone https://github.com/yanchim/nvim.git "$HOME/.config/nvim"
 
-For windows
+For Windows (PowerShell)
 
-    git clone https://github.com/yanchim/nvim.git $HOME/AppData/Local/nvim
+    git clone https://github.com/yanchim/nvim.git "$env:LOCALAPPDATA/nvim"

@@ -16,43 +16,53 @@
   },
   "IO.puts": {
     "prefix": "put",
-    "body": "IO.puts($0)"
+    "body": "IO.puts($0)",
+    "description": "Print a line with IO.puts"
   },
   "IO.inspect": {
     "prefix": "ins",
-    "body": "IO.inspect($0)"
+    "body": "IO.inspect($0)",
+    "description": "Inspect a value with IO.inspect"
   },
   "IO.inspect with label": {
     "prefix": "insl",
-    "body": "IO.inspect($1, label: \"$0\")"
+    "body": "IO.inspect($1, label: \"$0\")",
+    "description": "Inspect a value with a label"
   },
   "if .. do .. end": {
     "prefix": "if",
-    "body": ["if ${1:condition} do", "\t$0", "end"]
+    "body": ["if ${1:condition} do", "\t$0", "end"],
+    "description": "Insert an if block"
   },
   "if .. do:": {
     "prefix": "if:",
-    "body": "if ${1:condition}, do: $0"
+    "body": "if ${1:condition}, do: $0",
+    "description": "Insert an inline if expression"
   },
   "if .. do .. else .. end": {
     "prefix": "ife",
-    "body": ["if ${1:condition} do", "\t$2", "else", "\t$0", "end"]
+    "body": ["if ${1:condition} do", "\t$2", "else", "\t$0", "end"],
+    "description": "Insert an if-else block"
   },
   "if .. do: .. else:": {
     "prefix": "ife:",
-    "body": "if ${1:condition}, do: $2, else: $0"
+    "body": "if ${1:condition}, do: $2, else: $0",
+    "description": "Insert an inline if-else expression"
   },
   "cond": {
     "prefix": "cond",
-    "body": ["cond do", "\t$1 -> ", "\t$0", "end"]
+    "body": ["cond do", "\t$1 -> ", "\t$0", "end"],
+    "description": "Match conditions with cond"
   },
   "case": {
     "prefix": "case",
-    "body": ["case $1 do", "\t$2 -> ", "\t\t$0", "end"]
+    "body": ["case $1 do", "\t$2 -> ", "\t\t$0", "end"],
+    "description": "Match patterns with case"
   },
   "for": {
     "prefix": "for",
-    "body": ["for ${1:item} <- ${2:items} do", "\t$0", "end"]
+    "body": ["for ${1:item} <- ${2:items} do", "\t$0", "end"],
+    "description": "Create a list comprehension"
   },
   "def + doc": {
     "prefix": "defd",
@@ -63,7 +73,8 @@
       "def ${2:name} do",
       "\t$0",
       "end"
-    ]
+    ],
+    "description": "Define a function with documentation"
   },
   "def + spec": {
     "prefix": "defs",
@@ -72,7 +83,8 @@
       "def $1{4:args} do",
       "\t$0",
       "end"
-    ]
+    ],
+    "description": "Define a function with a type specification"
   },
   "def + doc + spec": {
     "prefix": "defsd",
@@ -84,78 +96,97 @@
       "def $2{5:args} do",
       "\t$0",
       "end"
-    ]
+    ],
+    "description": "Define a function with documentation and a type specification"
   },
   "do": {
     "prefix": "do",
-    "body": ["do", "\t$0", "end"]
+    "body": ["do", "\t$0", "end"],
+    "description": "Insert a do block"
   },
   "doc": {
     "prefix": "doc",
-    "body": ["@doc \"\"\"", "$0", "\"\"\""]
+    "body": ["@doc \"\"\"", "$0", "\"\"\""],
+    "description": "Document a function"
   },
   "doc s": {
     "prefix": "docs",
-    "body": ["@doc ~S\"\"\"", "$0", "\"\"\""]
+    "body": ["@doc ~S\"\"\"", "$0", "\"\"\""],
+    "description": "Document a function with a raw string"
   },
   "doc false": {
     "prefix": "docf",
-    "body": "@doc false"
+    "body": "@doc false",
+    "description": "Hide function documentation"
   },
   "moduledoc": {
     "prefix": "mdoc",
-    "body": ["@moduledoc \"\"\"", "$0", "\"\"\""]
+    "body": ["@moduledoc \"\"\"", "$0", "\"\"\""],
+    "description": "Document a module"
   },
   "moduledoc s": {
     "prefix": "mdocs",
-    "body": ["@moduledoc ~S\"\"\"", "$0", "\"\"\""]
+    "body": ["@moduledoc ~S\"\"\"", "$0", "\"\"\""],
+    "description": "Document a module with a raw string"
   },
   "moduledoc false": {
     "prefix": "mdocf",
-    "body": "@moduledoc false"
+    "body": "@moduledoc false",
+    "description": "Hide module documentation"
   },
   "require": {
     "prefix": "req",
-    "body": "require ${0:Logger}"
+    "body": "require ${0:Logger}",
+    "description": "Require a module"
   },
   "test": {
     "prefix": "test",
-    "body": ["test \"${1:name}\" do", "\t$0", "end"]
+    "body": ["test \"${1:name}\" do", "\t$0", "end"],
+    "description": "Define a test"
   },
   "des": {
     "prefix": "desc",
-    "body": ["describe \"${1:test group subject}\" do", "\t$0", "end"]
+    "body": ["describe \"${1:test group subject}\" do", "\t$0", "end"],
+    "description": "Group tests with describe"
   },
   "IEx.pry": {
     "prefix": "pry",
-    "body": ["require IEx; IEx.pry", "$0"]
+    "body": ["require IEx; IEx.pry", "$0"],
+    "description": "Pause execution with IEx.pry"
   },
   "pipe char": {
     "prefix": "p",
-    "body": "|> $0"
+    "body": "|> $0",
+    "description": "Insert the pipe operator"
   },
   "pipe into each": {
     "prefix": ">e",
-    "body": "|> Enum.each($0)"
+    "body": "|> Enum.each($0)",
+    "description": "Pipe into Enum.each"
   },
   "pipe into map": {
     "prefix": ">m",
-    "body": "|> Enum.map($0)"
+    "body": "|> Enum.map($0)",
+    "description": "Pipe into Enum.map"
   },
   "pipe into filter": {
     "prefix": ">f",
-    "body": "|> Enum.filter($0)"
+    "body": "|> Enum.filter($0)",
+    "description": "Pipe into Enum.filter"
   },
   "pipe into reduce": {
     "prefix": ">r",
-    "body": "|> Enum.reduce(${1:acc}, fn ${2}, ${3:acc} -> $0 end)"
+    "body": "|> Enum.reduce(${1:acc}, fn ${2}, ${3:acc} -> $0 end)",
+    "description": "Pipe into Enum.reduce"
   },
   "word list": {
     "prefix": "wl",
-    "body": "~w($0)"
+    "body": "~w($0)",
+    "description": "Create a list of words"
   },
   "atom list": {
     "prefix": "al",
-    "body": "~w($0)a"
+    "body": "~w($0)a",
+    "description": "Create a list of atoms"
   }
 }

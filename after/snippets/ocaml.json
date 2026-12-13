@@ -2,21 +2,21 @@
   "match": {
     "prefix": "match",
     "body": ["match ${1:value} with", "\t| $0"],
-    "description": "match pattern"
+    "description": "Match a value against patterns"
   },
   "sig": {
     "prefix": "sig",
     "body": ["sig", "\t$0", "end"],
-    "description": "signature"
+    "description": "Define a module signature"
   },
   "struct": {
     "prefix": "struct",
     "body": ["struct", "\t$0", "end"],
-    "description": "structure"
+    "description": "Define a module structure"
   },
   "fun": {
     "prefix": "fun",
     "body": ["fun ($1) -> $0"],
-    "description": "lambda function"
+    "description": "Define an anonymous function"
   }
 }

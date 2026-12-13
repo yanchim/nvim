@@ -2,61 +2,61 @@
   "for": {
     "prefix": "for",
     "body": ["for $1 {", "\t$0", "}"],
-    "description": "For loop"
+    "description": "Insert a for loop"
   },
   "for_do": {
     "prefix": "fordo",
     "body": "for $1 do $0",
-    "description": "Inline for loop"
+    "description": "Insert an inline for loop"
   },
   "if": {
     "prefix": "if",
     "body": ["if ${1:condition} {", "\t$0", "}"],
-    "description": "if statement"
+    "description": "Insert an if statement"
   },
   "if_do": {
     "prefix": "ifdo",
     "body": "if $1 do $0",
-    "description": "if ... do statement"
+    "description": "Insert an inline if statement"
   },
   "switch": {
     "prefix": "switch",
     "body": ["switch $1 {", "case ${2:value}:", "\t$3", "case:", "\t$4", "}"],
-    "description": "switch statement"
+    "description": "Insert a switch statement"
   },
   "when": {
     "prefix": "when",
     "body": ["when $1 {", "\t$2", "}"],
-    "description": "When statement"
+    "description": "Insert a when statement"
   },
   "struct": {
     "prefix": "struct",
     "body": ["${1:name} :: struct {", "\t$0", "}"],
-    "description": "struct"
+    "description": "Define a struct"
   },
   "procedure": {
     "prefix": "proc",
     "body": ["${1:name} :: proc($2) {", "\t$0", "}"],
-    "description": "Procedure"
+    "description": "Define a procedure"
   },
   "procedure_return": {
     "prefix": "procr",
     "body": ["${1:name} :: proc($2) -> $3 {", "\t$0", "}"],
-    "description": "Procedure with return value"
+    "description": "Define a procedure with a return type"
   },
   "println": {
     "prefix": "println",
     "body": "fmt.println($0)",
-    "description": "Insert 'println'"
+    "description": "Print a line"
   },
   "printf": {
     "prefix": "printf",
     "body": "fmt.printf(\"$1\", $0)",
-    "description": "Insert formatted print"
+    "description": "Print formatted output"
   },
   "main": {
     "prefix": "main",
     "body": ["main :: proc() {", "\t$0", "}"],
-    "description": "function main()"
+    "description": "Define the main procedure"
   }
 }

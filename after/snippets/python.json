@@ -2,57 +2,57 @@
   "#!/usr/bin/env python": {
     "prefix": "shebang",
     "body": "#!/usr/bin/env python$0",
-    "description": "Shebang line for the first python in PATH"
+    "description": "Insert a Python shebang"
   },
   "if __name__ == __main__": {
     "prefix": "ifmain",
     "body": ["if __name__ == \"__main__\":", "\t${1:main()}"],
-    "description": "Execute code if the file is executed directly"
+    "description": "Run code only when executed as a script"
   },
   "if": {
     "prefix": "if",
     "body": ["if ${1:cond}:", "\t${2:pass}"],
-    "description": "if statement"
+    "description": "Insert an if statement"
   },
   "match/case": {
     "prefix": "match",
     "body": ["match ${1:expr}:", "\tcase ${2:pattern}:", "\t\t${3:pass}"],
-    "description": "match/case statements"
+    "description": "Match a value against patterns"
   },
   "case": {
     "prefix": "case",
     "body": ["case ${2:pattern}:", "\t${3:pass}"],
-    "description": "case block"
+    "description": "Add a case block"
   },
   "while": {
     "prefix": "while",
     "body": ["while ${1:cond}:", "\t${2:pass}"],
-    "description": "while loop"
+    "description": "Insert a while loop"
   },
   "for": {
     "prefix": "for",
     "body": ["for ${1:value} in ${2:iterable}:", "\t${3:pass}"],
-    "description": "for loop"
+    "description": "Insert a for loop"
   },
   "with": {
     "prefix": "with",
     "body": ["with ${1:expr} as ${2:target}:", "\t${3:pass}"],
-    "description": "'with' statement"
+    "description": "Enter a context manager"
   },
   "lambda": {
     "prefix": "lambda",
     "body": ["lambda ${1:args}: ${2:expr}"],
-    "description": "lambda statement"
+    "description": "Define a lambda expression"
   },
   "Function": {
     "prefix": "def",
     "body": ["def ${1:name}($2):", "\t${3:pass}"],
-    "description": "Function definition"
+    "description": "Define a function"
   },
   "class": {
     "prefix": "class",
     "body": ["class ${1:classname}:", "\t${2:pass}"],
-    "description": "Class definition"
+    "description": "Define a class"
   },
   "try/except/else/finally": {
     "prefix": "try",
@@ -66,6 +66,6 @@
       "finally:",
       "\t${4:pass}"
     ],
-    "description": "try/except/else/finally blocks"
+    "description": "Handle exceptions with try, except, else and finally"
   }
 }

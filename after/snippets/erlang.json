@@ -2,22 +2,22 @@
   "module": {
     "prefix": "mod",
     "body": "-module(${1:module}).",
-    "description": "module"
+    "description": "Declare a module"
   },
   "include": {
     "prefix": "inc",
     "body": "-include(\"${1:hrl_name}.hrl\").",
-    "description": "module"
+    "description": "Include a header file"
   },
   "define": {
     "prefix": "def",
     "body": "-define(${1:def_name}, ${2:def_value}).",
-    "description": "define"
+    "description": "Define a macro"
   },
   "export": {
     "prefix": "exp",
     "body": ["-export([", "\t\t$0", "])."],
-    "description": "export"
+    "description": "Export functions"
   },
   "if": {
     "prefix": "if",
@@ -28,7 +28,7 @@
       "\t\t${3:todo}",
       "end"
     ],
-    "description": "if block"
+    "description": "Insert an if expression"
   },
   "case": {
     "prefix": "case",
@@ -40,11 +40,11 @@
       "\t\t${4:todo}",
       "end"
     ],
-    "description": "case block"
+    "description": "Match patterns with case"
   },
   "receive": {
     "prefix": "rec",
     "body": ["receive", "\t${1:pattern} ->", "\t\t${2:todo}", "end"],
-    "description": "receive block"
+    "description": "Receive a message"
   }
 }

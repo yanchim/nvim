@@ -2,191 +2,191 @@
   "array": {
     "prefix": "array",
     "body": "[$1]${2:type}{$0\\}",
-    "description": "array"
+    "description": "Create an array literal"
   },
   "import": {
     "prefix": "import",
     "body": ["import (", "\t\"$0\"", ")"],
-    "description": "Snippet for a import block"
+    "description": "Import multiple packages"
   },
   "constant": {
     "prefix": "const",
     "body": ["const (", "\t$0", ")"],
-    "description": "Snippet for a constant block"
+    "description": "Declare a group of constants"
   },
   "package": {
     "prefix": "package",
     "body": "package ${1:${TM_DIRECTORY/^.+\\/(.*)$/$1/}}",
-    "description": "Snippet for package"
+    "description": "Declare the package"
   },
   "package test": {
     "prefix": "packaget",
     "body": "package ${1:${TM_DIRECTORY/^.+\\/(.*)$/$1/}}_test",
-    "description": "Snippet for package test"
+    "description": "Declare an external test package"
   },
   "type function declaration": {
     "prefix": "typefn",
     "body": "type ${1:name} func($3) $4",
-    "description": "Snippet for a type function declaration"
+    "description": "Define a function type"
   },
   "type interface declaration": {
     "prefix": "typeinf",
     "body": ["type ${1:name} interface {", "\t$0", "}"],
-    "description": "Snippet for a type interface"
+    "description": "Define an interface"
   },
   "type struct declaration": {
     "prefix": "typest",
     "body": ["type ${1:name} struct {", "\t$0", "}"],
-    "description": "Snippet for a struct declaration"
+    "description": "Define a struct"
   },
   "function declaration": {
     "prefix": "fn",
     "body": ["func $1($2) {", "\t$0", "}"],
-    "description": "Snippet for function declaration"
+    "description": "Define a function"
   },
   "function declaration with return": {
     "prefix": "fnr",
     "body": ["func $1($2) $3 {", "\t$0", "}"],
-    "description": "Snippet for function declaration with return"
+    "description": "Define a function with a return type"
   },
   "function declaration with goroutine": {
     "prefix": "fngo",
     "body": ["go func($1) {", "\t$0", "}()"],
-    "description": "Snippet for function declaration with goroutine"
+    "description": "Start a goroutine"
   },
   "variable declaration": {
     "prefix": "var",
     "body": "var ${1:name} ${2:type}",
-    "description": "Snippet for a variable"
+    "description": "Declare a variable"
   },
   "variables declaration": {
     "prefix": "vars",
     "body": ["var (", "\t$0", ")"],
-    "description": "Snippet for a variable"
+    "description": "Declare a group of variables"
   },
   "switch statement": {
     "prefix": "switch",
     "body": ["switch ${1:expr} {", "$0", "}"],
-    "description": "Snippet for switch statement"
+    "description": "Insert a switch statement"
   },
   "select statement": {
     "prefix": "select",
     "body": ["select {", "case ${1:cond}:", "\t$0", "}"],
-    "description": "Snippet for select statement"
+    "description": "Select a channel operation"
   },
   "case clause": {
     "prefix": "case",
     "body": "case ${1:cond}:$0",
-    "description": "Snippet for case clause"
+    "description": "Add a case clause"
   },
   "for statement": {
     "prefix": "for",
     "body": ["for $1 {", "\t$0", "}"],
-    "description": "Snippet for a pure for loop"
+    "description": "Insert a for loop"
   },
   "for range statement": {
     "prefix": "forr",
     "body": ["for ${1:k}, ${2:v} := range ${3:target} {", "\t$0", "}"],
-    "description": "Snippet for a for range loop"
+    "description": "Insert a range loop"
   },
   "channel declaration": {
     "prefix": "chan",
     "body": "chan ${1:type}",
-    "description": "Snippet for a channel"
+    "description": "Declare a channel type"
   },
   "map declaration": {
     "prefix": "map",
     "body": "map[${1:type}]${2:type}",
-    "description": "Snippet for a map"
+    "description": "Declare a map type"
   },
   "if statement": {
     "prefix": "if",
     "body": ["if ${1:cond} {", "\t$0", "}"],
-    "description": "Snippet for if statement"
+    "description": "Insert an if statement"
   },
   "if err != nil": {
     "prefix": "iferr",
     "body": ["if err != ${1:nil} {", "\t$0", "}"],
-    "description": "Snippet for if err != nil"
+    "description": "Check for a non-nil error"
   },
   "fmt.Fprint": {
     "prefix": "fprint",
     "body": "fmt.Fprint($0)",
-    "description": "Snippet for fmt.Fprint()"
+    "description": "Write values with fmt.Fprint"
   },
   "fmt.Fprintf": {
     "prefix": "fprintf",
     "body": "fmt.Fprintf($0)",
-    "description": "Snippet for fmt.Fprintf()"
+    "description": "Write formatted output with fmt.Fprintf"
   },
   "fmt.Fprintln": {
     "prefix": "fprintln",
     "body": "fmt.Fprintln($0)",
-    "description": "Snippet for fmt.Fprintln()"
+    "description": "Write a line with fmt.Fprintln"
   },
   "fmt.Print": {
     "prefix": "print",
     "body": "fmt.Print($0)",
-    "description": "Snippet for fmt.Print()"
+    "description": "Print values with fmt.Print"
   },
   "fmt.Printf": {
     "prefix": "printf",
     "body": "fmt.Printf(\"$0\")",
-    "description": "Snippet for fmt.Printf()"
+    "description": "Print formatted output with fmt.Printf"
   },
   "fmt.Println": {
     "prefix": "println",
     "body": "fmt.Println($0)",
-    "description": "Snippet for fmt.Println()"
+    "description": "Print a line with fmt.Println"
   },
   "fmt.Sprint": {
     "prefix": "sprint",
     "body": "fmt.Sprint($0)",
-    "description": "Snippet for fmt.Sprint()"
+    "description": "Build a string with fmt.Sprint"
   },
   "fmt.Sprintf": {
     "prefix": "sprintf",
     "body": "fmt.Sprintf($0)",
-    "description": "Snippet for fmt.Sprintf()"
+    "description": "Format a string with fmt.Sprintf"
   },
   "fmt.Sprintln": {
     "prefix": "sprintln",
     "body": "fmt.Sprintln($0)",
-    "description": "Snippet for fmt.Sprintln()"
+    "description": "Build a line with fmt.Sprintln"
   },
   "log.Print": {
     "prefix": "lprint",
     "body": "log.Print($0)",
-    "description": "Snippet for log.Print()"
+    "description": "Log values with log.Print"
   },
   "log.Printf": {
     "prefix": "lprintf",
     "body": "log.Printf(\"$0\")",
-    "description": "Snippet for log.Printf()"
+    "description": "Log formatted output with log.Printf"
   },
   "log.Println": {
     "prefix": "lprintln",
     "body": "log.Println($1)",
-    "description": "Snippet for log.Println()"
+    "description": "Log a line with log.Println"
   },
   "test function": {
     "prefix": "fntest",
     "body": ["func Test$1(t *testing.T) {", "\t$0", "}"],
-    "description": "Snippet for Test function"
+    "description": "Define a test function"
   },
   "init function": {
     "prefix": "fninit",
     "body": ["func init() {", "\t$0", "}"],
-    "description": "Snippet for init function"
+    "description": "Define an init function"
   },
   "main function": {
     "prefix": "fnmain",
     "body": ["func main() {", "\t$0", "}"],
-    "description": "Snippet for main function"
+    "description": "Define the main function"
   },
   "method declaration": {
     "prefix": ["method", "fnm"],
     "body": ["func (${1:recv} ${2:type}) ${3:method}($4) {", "\t$0", "}"],
-    "description": "Snippet for method declaration"
+    "description": "Define a method"
   }
 }

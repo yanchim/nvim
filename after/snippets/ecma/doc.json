@@ -2,441 +2,441 @@
   "documentation": {
     "prefix": "doc",
     "body": ["/**", " * ${0}", " */"],
-    "description": "Documentation"
+    "description": "Insert a JSDoc comment"
   },
   "abstract": {
     "prefix": "@abstract",
     "body": "@abstract",
-    "description": "This member must be implemented (or overridden) by the inheritor. Synonysm of @virtual."
+    "description": "Mark a member as abstract (alias of @virtual)"
   },
   "virtual": {
     "prefix": "@virtual",
     "body": "@virtual",
-    "description": "This member must be implemented (or overridden) by the inheritor. Synonysm of @abstract."
+    "description": "Mark a member as abstract (alias of @abstract)"
   },
   "access": {
     "prefix": "@access",
     "body": "@access ${1:private}",
-    "description": "Specify the access level of this member (private, package-private, public, or protected)."
+    "description": "Set a member's access level"
   },
   "alias": {
     "prefix": "@alias",
     "body": "@alias ${1:name}",
-    "description": "Treat a member as if it had a different name."
+    "description": "Document a member under another name"
   },
   "async": {
     "prefix": "@async",
     "body": "@async",
-    "description": "Indicate that the function is asynchronous."
+    "description": "Mark a function as asynchronous"
   },
   "augments": {
     "prefix": "@augments",
     "body": "@augments ${1:namepath}",
-    "description": "Indicate that a symbol inherits from, and adds to, a parent symbol. Synonysm of @extends."
+    "description": "Document inheritance (alias of @extends)"
   },
   "extends": {
     "prefix": "@extends",
     "body": "@extends ${1:namepath}",
-    "description": "Indicate that a symbol inherits from, and adds to, a parent symbol. Synonysm of @augments."
+    "description": "Document inheritance (alias of @augments)"
   },
   "author": {
     "prefix": "@author",
     "body": "@author ${1:authorName} <${2:authorEmail}>",
-    "description": "Identify the author of an item."
+    "description": "Identify the author"
   },
   "borrows": {
     "prefix": "@borrows",
     "body": "@borrows ${1:that namepath} as ${2:this namepath}",
-    "description": "This object uses something from another object."
+    "description": "Document a borrowed member"
   },
   "class": {
     "prefix": "@class",
     "body": "@class",
-    "description": "This function is intended to be called with the \"new\" keyword. Synonysm of @constructor."
+    "description": "Mark a function as a constructor (alias of @constructor)"
   },
   "constructor": {
     "prefix": "@constructor",
     "body": "@constructor",
-    "description": "This function is intended to be called with the \"new\" keyword. Synonysm of @class."
+    "description": "Mark a function as a constructor (alias of @class)"
   },
   "classdesc": {
     "prefix": "@classdesc",
     "body": "@classdesc ${1:description}",
-    "description": "Use the following text to describe the entire class."
+    "description": "Describe the class as a whole"
   },
   "constant": {
     "prefix": "@constant",
     "body": "@constant",
-    "description": "Document an object as a constant. Synonysm of @const."
+    "description": "Document a constant (alias of @const)"
   },
   "const": {
     "prefix": "@const",
     "body": "@const",
-    "description": "Document an object as a constant. Synonysm of @constant."
+    "description": "Document a constant (alias of @constant)"
   },
   "constructs": {
     "prefix": "@constructs",
     "body": "@constructs",
-    "description": "This function member will be the constructor for the previous class."
+    "description": "Identify the constructor of the preceding class"
   },
   "copyright": {
     "prefix": "@copyright",
     "body": "@copyright ${1:some copyright text}",
-    "description": "Document some copyright information."
+    "description": "Add a copyright notice"
   },
   "default": {
     "prefix": "@default",
     "body": "@default",
-    "description": "Document the default value. Synonysm of @defaultvalue."
+    "description": "Document the default value (alias of @defaultvalue)"
   },
   "defaultvalue": {
     "prefix": "@defaultvalue",
     "body": "@defaultvalue",
-    "description": "Document the default value. Synonysm of @default."
+    "description": "Document the default value (alias of @default)"
   },
   "deprecated": {
     "prefix": "@deprecated",
     "body": "@deprecated",
-    "description": "Document that this is no longer the preferred way."
+    "description": "Mark a symbol as deprecated"
   },
   "description": {
     "prefix": "@description",
     "body": "@description ${1:description}",
-    "description": "Describe a symbol. Synonysm of @desc."
+    "description": "Describe a symbol (alias of @desc)"
   },
   "desc": {
     "prefix": "@desc",
     "body": "@desc ${1:description}",
-    "description": "Describe a symbol. Synonysm of @description."
+    "description": "Describe a symbol (alias of @description)"
   },
   "enum": {
     "prefix": "@enum",
     "body": "@enum ${1:type}",
-    "description": "Document a collection of related properties."
+    "description": "Document an enumeration"
   },
   "event": {
     "prefix": "@event",
     "body": "@event ${1:class name}#[event]:${2:eventName}",
-    "description": "Document an event."
+    "description": "Document an event"
   },
   "example": {
     "prefix": "@example",
     "body": "@example ${1:example}",
-    "description": "Provide an example of how to use a documented item."
+    "description": "Show a usage example"
   },
   "exports": {
     "prefix": "@exports",
     "body": "@exports ${1:moduleName}",
-    "description": "Identify the member that is exported by a JavaScript module."
+    "description": "Identify a module export"
   },
   "external": {
     "prefix": "@external",
     "body": "@external ${1:nameOfExternal}",
-    "description": "Identifies an external class, namespace, or module. Synonysm of @host."
+    "description": "Document an external symbol (alias of @host)"
   },
   "host": {
     "prefix": "@host",
     "body": "@host ${1:nameOfExternal}",
-    "description": "Identifies an external class, namespace, or module. Synonysm of @external."
+    "description": "Document an external symbol (alias of @external)"
   },
   "file": {
     "prefix": "@file",
     "body": "@file ${1:some description}",
-    "description": "Describe a file. Synonysm of @fileoverview and @overview."
+    "description": "Describe a file (alias of @fileoverview and @overview)"
   },
   "fileoverview": {
     "prefix": "@fileoverview",
     "body": "@fileoverview ${1:some description}",
-    "description": "Describe a file. Synonysm of @file and @overview."
+    "description": "Describe a file (alias of @file and @overview)"
   },
   "overview": {
     "prefix": "@overview",
     "body": "@overview ${1:some description}",
-    "description": "Describe a file. Synonysm of @file and @fileoverview"
+    "description": "Describe a file (alias of @file and @fileoverview)"
   },
   "fires": {
     "prefix": "@fires",
     "body": "@fires ${1:className}#[event:]${2:eventName}",
-    "description": "Describe the events this method may fire. Synonysm of @emits."
+    "description": "List events a method fires (alias of @emits)"
   },
   "emits": {
     "prefix": "@emits",
     "body": "@emits ${1:className}#[event:]${2:eventName}",
-    "description": "Describe the events this method may fire. Synonysm of @fires."
+    "description": "List events a method fires (alias of @fires)"
   },
   "function": {
     "prefix": "@function",
     "body": "@function",
-    "description": "Describe a function or method. Synonysm of @func and @method."
+    "description": "Document a function or method (alias of @func and @method)"
   },
   "func": {
     "prefix": "@func",
     "body": "@func",
-    "description": "Describe a function or method. Synonysm of @function and @method."
+    "description": "Document a function or method (alias of @function and @method)"
   },
   "method": {
     "prefix": "@method",
     "body": "@method",
-    "description": "Describe a function or method. Synonysm of @function and @func."
+    "description": "Document a function or method (alias of @function and @func)"
   },
   "generator": {
     "prefix": "@generator",
     "body": "@generator",
-    "description": "Indicate that a function is a generator function."
+    "description": "Mark a function as a generator"
   },
   "global": {
     "prefix": "@global",
     "body": "@global",
-    "description": "Document a global object."
+    "description": "Document a global object"
   },
   "hideconstructor": {
     "prefix": "@hideconstructor",
     "body": "@hideconstructor",
-    "description": "Indicate that the constructor should not be displayed."
+    "description": "Hide the constructor in the documentation"
   },
   "ignore": {
     "prefix": "@ignore",
     "body": "@ignore",
-    "description": "Omit a symbol from the documentation."
+    "description": "Exclude a symbol from the documentation"
   },
   "implements": {
     "prefix": "@implements",
     "body": "@implements",
-    "description": "This symbol implements an interface."
+    "description": "Identify an implemented interface"
   },
   "inheritdoc": {
     "prefix": "@inheritdoc",
     "body": "@inheritdoc",
-    "description": "Indicate that a symbol should inherit its parent's documentation."
+    "description": "Inherit documentation from the parent symbol"
   },
   "inner": {
     "prefix": "@inner",
     "body": "@inner",
-    "description": "Document an inner object."
+    "description": "Document an inner object"
   },
   "instance": {
     "prefix": "@instance",
     "body": "@instance",
-    "description": "Document an instance member."
+    "description": "Document an instance member"
   },
   "interface": {
     "prefix": "@interface",
     "body": "@interface",
-    "description": "This symbol is an interface that others can implement."
+    "description": "Declare an interface"
   },
   "kind": {
     "prefix": "@kind",
     "body": "@kind ${1:kindName}",
-    "description": "What kind of symbol is this."
+    "description": "Specify the kind of symbol"
   },
   "lends": {
     "prefix": "@lends",
     "body": "@lends ${1:namePath}",
-    "description": "Document properties on an object literal as if they belonged to a symbol with a given name."
+    "description": "Assign object literal properties to a named symbol"
   },
   "license": {
     "prefix": "@license",
     "body": "@license ${1:identifier}",
-    "description": "Identify the license that applies to this code."
+    "description": "Identify the license"
   },
   "listens": {
     "prefix": "@listens",
     "body": "@listens ${1:eventName}",
-    "description": "List the events that a symbol listens for."
+    "description": "List the events a symbol listens for"
   },
   "member": {
     "prefix": "@member",
     "body": "@member {${1:type}}",
-    "description": "Document a member. Synonysm or @var."
+    "description": "Document a member (alias of @var)"
   },
   "var": {
     "prefix": "@var",
     "body": "@var {${1:type}}",
-    "description": "Document a member. Synonysm or @member."
+    "description": "Document a member (alias of @member)"
   },
   "memberof": {
     "prefix": "@memberof",
     "body": "@memberof ${1:parentNamePath}",
-    "description": "This symbol belongs to a parent symbol."
+    "description": "Identify the parent symbol"
   },
   "mixes": {
     "prefix": "@mixes",
     "body": "@mixes ${1:OtherObjectPath}",
-    "description": "This object mixes in all the members from another object."
+    "description": "Include members from a mixin"
   },
   "mixin": {
     "prefix": "@mixin",
     "body": "@mixin ${1:MixinName}",
-    "description": "Document a mixin object."
+    "description": "Document a mixin"
   },
   "module": {
     "prefix": "@module",
     "body": "@module ${1:myModule}",
-    "description": "Document a JavaScript module."
+    "description": "Document a JavaScript module"
   },
   "name": {
     "prefix": "@name",
     "body": "@name ${1:namePath}",
-    "description": "Document the name of an object."
+    "description": "Specify an object's name"
   },
   "namespace": {
     "prefix": "@namespace",
     "body": "@namespace ${1:someName}",
-    "description": "Document a namespace object."
+    "description": "Document a namespace"
   },
   "override": {
     "prefix": "@override",
     "body": "@override",
-    "description": "Indicate that a symbol overrides its parent."
+    "description": "Mark a symbol as an override"
   },
   "package": {
     "prefix": "@package",
     "body": "@package",
-    "description": "This symbol is meant to be package-private."
+    "description": "Mark a symbol as package-private"
   },
   "param": {
     "prefix": "@param",
     "body": "@param {${1:type}} ${2:paranName} - ${0:paramDescription}",
-    "description": "Document the parameter to a function. Synonysm of @arg and @argument."
+    "description": "Document a parameter (alias of @arg and @argument)"
   },
   "arg": {
     "prefix": "@arg",
     "body": "@arg {${1:type}} ${2:paranName} - ${0:paramDescription}",
-    "description": "Document the parameter to a function. Synonysm of @param and @argument."
+    "description": "Document a parameter (alias of @param and @argument)"
   },
   "argument": {
     "prefix": "@argument",
     "body": "@argument {${1:type}} ${2:paranName} - ${3:paramDescription}",
-    "description": "Document the parameter to a function. Synonysm of @param and @arg."
+    "description": "Document a parameter (alias of @param and @arg)"
   },
   "private": {
     "prefix": "@private",
     "body": "@private",
-    "description": "Indicate this symbol is meant to be private."
+    "description": "Mark a symbol as private"
   },
   "property": {
     "prefix": "@property",
     "body": "@property {${1:type}} ${2:propertyName.something} - ${3:propertyDescription}",
-    "description": "Document a property of an object. Synonysm of @prop."
+    "description": "Document an object property (alias of @prop)"
   },
   "prop": {
     "prefix": "@prop",
     "body": "@prop {${1:type}} ${2:propertyName.something} - ${3:propertyDescription}",
-    "description": "Document a property of an object. Synonysm of @property."
+    "description": "Document an object property (alias of @property)"
   },
   "protected": {
     "prefix": "@protected",
     "body": "@protected",
-    "description": "This symbol is meant to be protected."
+    "description": "Mark a symbol as protected"
   },
   "public": {
     "prefix": "@public",
     "body": "@public",
-    "description": "This symbol is meant to be public."
+    "description": "Mark a symbol as public"
   },
   "readonly": {
     "prefix": "@readonly",
     "body": "@readonly",
-    "description": "This symbol is meant to be read-only."
+    "description": "Mark a symbol as read-only"
   },
   "requires": {
     "prefix": "@requires",
     "body": "@requires ${1:moduleName}",
-    "description": "This file requires a JavaScript module."
+    "description": "List a required module"
   },
   "returns": {
     "prefix": "@returns",
     "body": "@returns {${1:type}} ${2:description}",
-    "description": "Document the return value a function. Synonysm of @return."
+    "description": "Document the return value (alias of @return)"
   },
   "return": {
     "prefix": "@return",
     "body": "@return {${1:type}} ${2:description}",
-    "description": "Document the return value a function. Synonysm of @returns."
+    "description": "Document the return value (alias of @returns)"
   },
   "see": {
     "prefix": "@see",
     "body": "@see ${1:text}",
-    "description": "Refer to some other documentation for more information. It accepts text or {@link foobar}."
+    "description": "Refer to related documentation with text or a link"
   },
   "since": {
     "prefix": "@since",
     "body": "@since ${1:version}",
-    "description": "When was this feature added."
+    "description": "Specify when a feature was introduced"
   },
   "static": {
     "prefix": "@static",
     "body": "@static",
-    "description": "Document a static member."
+    "description": "Document a static member"
   },
   "summary": {
     "prefix": "@summary",
     "body": "@summary ${1:summary goes here}",
-    "description": "A shorter version of the full description."
+    "description": "Summarize a description"
   },
   "this": {
     "prefix": "@this",
     "body": "@this ${1:namePath}",
-    "description": "What does the 'this' keyword refer to here."
+    "description": "Describe the value of `this`"
   },
   "throws": {
     "prefix": "@throws",
     "body": "@throws ${1:errorName} ${2:description}",
-    "description": "Describe what errors could be thrown. Synonysm of @exception."
+    "description": "Document possible errors (alias of @exception)"
   },
   "exception": {
     "prefix": "@exception",
     "body": "@exception ${1:errorName} ${2:description}",
-    "description": "Describe what errors could be thrown. Synonysm of @throws."
+    "description": "Document possible errors (alias of @throws)"
   },
   "todo": {
     "prefix": "@todo",
     "body": "@todo ${1:text describing thing to do}",
-    "description": "Document tasks to be completed."
+    "description": "Record an outstanding task"
   },
   "tutorial": {
     "prefix": "@tutorial",
     "body": "@tutorial",
-    "description": "Insert a link to an included tutorial file."
+    "description": "Link to a tutorial"
   },
   "type": {
     "prefix": "@type",
     "body": "@type {${1:typeName}}",
-    "description": "Document the type of an object."
+    "description": "Document the type of an object"
   },
   "typedef": {
     "prefix": "@typedef",
     "body": "@typedef {${1:type}} ${2:namePath}",
-    "description": "Document a custom type."
+    "description": "Define a custom type"
   },
   "variation": {
     "prefix": "@variation",
     "body": "@variation ${1:variationNumber}",
-    "description": "Distinguish different objects with the same name."
+    "description": "Distinguish symbols with the same name"
   },
   "version": {
     "prefix": "@version",
     "body": "@version ${1:versionTag}",
-    "description": "Document the version number of an item."
+    "description": "Specify a version number"
   },
   "yields": {
     "prefix": "@yields",
     "body": "@yields {${1:type}} ${2:description}",
-    "description": "Document the value yielded by a generator function."
+    "description": "Document the value a generator yields"
   },
   "link": {
     "prefix": "@link",
     "body": "@link ${1:namePathOrUrl}",
-    "description": "Link to another item in the documentation. Synonysm of @linkcode and @linkplain."
+    "description": "Link to a documented item"
   },
   "linkcode": {
     "prefix": "@linkcode",
     "body": "@linkcode ${1:namePathOrUrl}",
-    "description": "Link to another item in the documentation. Synonysm of @link and @linkplain."
+    "description": "Link to a documented item in monospace"
   },
   "linkplain": {
     "prefix": "@linkplain",
     "body": "@linkplain ${1:namePathOrUrl}",
-    "description": "Link to another item in the documentation. Synonysm of @link and @linkcode."
+    "description": "Link to a documented item in plain text"
   }
 }

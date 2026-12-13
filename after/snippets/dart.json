@@ -1,33 +1,33 @@
 {
   "main": {
     "prefix": "main",
-    "description": "Insert a main function, used as an entry point.",
-    "body": ["void main(List<String> args) {", "\t$0", "}"]
+    "body": ["void main(List<String> args) {", "\t$0", "}"],
+    "description": "Define the main function"
   },
   "afn": {
     "prefix": "afn",
-    "description": "Insert an async function definition.",
-    "body": ["Future<${1:void}> ${2:name}($3) async {", "\t$0", "}"]
+    "body": ["Future<${1:void}> ${2:name}($3) async {", "\t$0", "}"],
+    "description": "Define an async function"
   },
   "fn": {
     "prefix": "fn",
-    "description": "Insert a function definition.",
-    "body": ["${1:void} ${2:name}($3) {", "\t$0", "}"]
+    "body": ["${1:void} ${2:name}($3) {", "\t$0", "}"],
+    "description": "Define a function"
   },
   "print": {
     "prefix": "print",
     "body": "print($1)",
-    "description": "print"
+    "description": "Print a value"
   },
   "import": {
     "prefix": "import",
     "body": "import '$1';",
-    "description": "import"
+    "description": "Import a library"
   },
   "freezed fromJson": {
     "prefix": "freezedfromjson",
     "body": "factory ${1:name}.fromJson(Map<String, dynamic> json) => _\\$$1FromJson(json);",
-    "description": "generate freezed fromJson method"
+    "description": "Define a Freezed fromJson factory"
   },
   "freezed model": {
     "prefix": "freezed",
@@ -39,7 +39,7 @@
       "\t}) = _$1;",
       "}"
     ],
-    "description": "freezed model"
+    "description": "Define a Freezed model"
   },
   "json serializable": {
     "prefix": "jsonserilizable",
@@ -53,51 +53,50 @@
       "\tfactory $1.fromJson(Map<String, dynamic> json) => _\\$$1FromJson(json);",
       "}"
     ],
-    "description": "json serializable"
+    "description": "Define a JSON-serializable model"
   },
   "part": {
     "prefix": "part",
     "body": "part '$1';",
-    "description": "part"
+    "description": "Include a library part"
   },
   "part of": {
     "prefix": "partof",
     "body": "part of '$1';",
-    "description": "part of"
+    "description": "Declare the parent library"
   },
   "part freezed": {
     "prefix": "partfreezed",
     "body": "part '${1:${TM_FILENAME_BASE}}.freezed.dart';",
-    "description": "part freezed"
+    "description": "Include a generated Freezed file"
   },
   "part generated": {
     "prefix": "partgenerated",
     "body": "part '${1:${TM_FILENAME_BASE}}.g.dart';",
-    "description": "part generated"
+    "description": "Include a generated Dart file"
   },
   "enum": {
     "prefix": "enum",
-    "description": "Insert a enum.",
-    "body": ["enum ${1:Name} {", "\t$0", "}"]
+    "body": ["enum ${1:Name} {", "\t$0", "}"],
+    "description": "Define an enum"
   },
   "try": {
     "prefix": "try",
-    "description": "Insert a try/catch block.",
-    "body": ["try {", "\t$0", "} catch (${1:e}) {", "}"]
+    "body": ["try {", "\t$0", "} catch (${1:e}) {", "}"],
+    "description": "Insert a try-catch block"
   },
   "if": {
     "prefix": "if",
-    "description": "Insert an if statement.",
-    "body": ["if ($1) {", "\t$0", "}"]
+    "body": ["if ($1) {", "\t$0", "}"],
+    "description": "Insert an if statement"
   },
   "if else": {
     "prefix": "ife",
-    "description": "Insert an if statement with an else block.",
-    "body": ["if ($1) {", "\t$0", "} else {", "}"]
+    "body": ["if ($1) {", "\t$0", "} else {", "}"],
+    "description": "Insert an if-else statement"
   },
   "switch case": {
     "prefix": "switch",
-    "description": "Insert a switch statement.",
     "body": [
       "switch ($1) {",
       "\tcase $2:",
@@ -105,46 +104,47 @@
       "\t\tbreak;",
       "\tdefault:",
       "}"
-    ]
+    ],
+    "description": "Insert a switch statement"
   },
   "for": {
     "prefix": "for",
-    "description": "Insert a for loop.",
-    "body": ["for ($1) {", "\t$0", "}"]
+    "body": ["for ($1) {", "\t$0", "}"],
+    "description": "Insert a for loop"
   },
   "for in": {
     "prefix": "fori",
-    "description": "Insert a for-in loop.",
-    "body": ["for (var ${1:item} in ${2:items}) {", "\t$0", "}"]
+    "body": ["for (var ${1:item} in ${2:items}) {", "\t$0", "}"],
+    "description": "Insert a for-in loop"
   },
   "do while": {
     "prefix": "do",
-    "description": "Insert a do-while loop.",
-    "body": ["do {", "\t$0", "} while ($1);"]
+    "body": ["do {", "\t$0", "} while ($1);"],
+    "description": "Insert a do-while loop"
   },
   "class": {
     "prefix": "class",
-    "description": "Insert a class definition.",
-    "body": ["class ${1:Name} {", "\t$0", "}"]
+    "body": ["class ${1:Name} {", "\t$0", "}"],
+    "description": "Define a class"
   },
   "typedef": {
     "prefix": "typedef",
-    "description": "Insert a typedef.",
-    "body": "typedef ${1:Type} ${2:Name}(${3:params});"
+    "body": "typedef ${1:Type} ${2:Name}(${3:params});",
+    "description": "Define a function type alias"
   },
   "test": {
     "prefix": "test",
-    "description": "Insert a test block.",
-    "body": ["test('$1', () {", "\t$0", "});"]
+    "body": ["test('$1', () {", "\t$0", "});"],
+    "description": "Define a test"
   },
   "group": {
     "prefix": "group",
-    "description": "Insert a test group block.",
-    "body": ["group('$1', () {", "\t$0", "});"]
+    "body": ["group('$1', () {", "\t$0", "});"],
+    "description": "Group related tests"
   },
   "while": {
     "prefix": "while",
-    "description": "Insert a while loop.",
-    "body": ["while ($1) {", "\t$0", "}"]
+    "body": ["while ($1) {", "\t$0", "}"],
+    "description": "Insert a while loop"
   }
 }

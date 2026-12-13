@@ -6,17 +6,17 @@
       "\t${2:case1} -> ${3:result}",
       "\t${4:case2} -> ${5:result}$0"
     ],
-    "description": "Case statement"
+    "description": "Match patterns with case"
   },
   "block_comment": {
     "prefix": ["--", "comment", "block_comment"],
     "body": ["{- $0 -}"],
-    "description": "Block Comment"
+    "description": "Insert a block comment"
   },
   "data_inline": {
     "prefix": ["data inline"],
     "body": ["data ${1:type} = ${2:data}$0 ${3:deriving (${4:Show, Eq})}"],
-    "description": "Inline data"
+    "description": "Declare an inline data type"
   },
   "data_record": {
     "prefix": ["data record"],
@@ -26,7 +26,7 @@
       "\t, ${4:field} :: ${5:Type}$0",
       "\t} ${6:deriving (${7:Show, Eq})}"
     ],
-    "description": "Data record"
+    "description": "Declare a record type"
   },
   "fn": {
     "prefix": ["fns", "simple function"],
@@ -34,7 +34,7 @@
       "${1:f} :: ${2:a} ${3:-> ${4:b}}",
       "$1 ${5:x} = ${6:undefined}$0 "
     ],
-    "description": "Simple function"
+    "description": "Define a function"
   },
   "fn_clause": {
     "prefix": ["fnc", "clause function"],
@@ -43,7 +43,7 @@
       "$1 ${5:pattern} = ${7:undefined}",
       "$1 ${6:pattern} = ${8:undefined}$0"
     ],
-    "description": "Clause function"
+    "description": "Define a function with pattern matching"
   },
   "fn_guarded": {
     "prefix": ["fng", "guarded function"],
@@ -53,7 +53,7 @@
       "\t| ${6:condition} = ${8:undefined}",
       "\t| ${7:condition} = ${9:undefined}$0"
     ],
-    "description": "Guarded function"
+    "description": "Define a function with guards"
   },
   "fn_where": {
     "prefix": ["fnw", "where function"],
@@ -63,17 +63,17 @@
       "\twhere",
       "\t\t${7:exprs}"
     ],
-    "description": "Function with where"
+    "description": "Define a function with a where clause"
   },
   "get": {
     "prefix": ["get"],
     "body": ["${1:x} <- ${2:undefined}$0"],
-    "description": "Monadic get"
+    "description": "Bind a monadic result"
   },
   "if_inline": {
     "prefix": ["if inline"],
     "body": ["if ${1:condition} then ${2:undefined} else ${3:undefined}$0,"],
-    "description": "If inline"
+    "description": "Insert an inline if expression"
   },
   "if": {
     "prefix": ["if simple"],
@@ -82,17 +82,17 @@
       "\tthen ${2:undefined}",
       "\telse ${3:undefined}$0"
     ],
-    "description": "If block"
+    "description": "Insert a multiline if expression"
   },
   "import": {
     "prefix": ["import simple"],
     "body": ["import ${1:module} ${2:(${3:f})}$0"],
-    "description": "Simple import"
+    "description": "Import a module"
   },
   "import_qualified": {
     "prefix": ["import qual"],
     "body": ["import qualified ${1:module} as ${2:name}"],
-    "description": "Qualified import"
+    "description": "Import a qualified module"
   },
   "instance": {
     "prefix": ["inst"],
@@ -100,22 +100,22 @@
       "instance ${1:Class} ${2:Data} where",
       "\t${3:f} = ${4:undefined}$0"
     ],
-    "description": "typeclass instance"
+    "description": "Define a type class instance"
   },
   "lambda": {
     "prefix": ["\\", "lambda"],
     "body": ["\\${1:x} -> ${2:undefined}$0"],
-    "description": "lambda function"
+    "description": "Define an anonymous function"
   },
   "pragma": {
     "prefix": ["lang"],
     "body": ["{-# LANGUAGE ${1:extension} #-}$0"],
-    "description": "Language extension pragma"
+    "description": "Enable a language extension"
   },
   "let": {
     "prefix": ["let"],
     "body": ["let ${1:x} = ${2:undefined}$0"],
-    "description": "let statement"
+    "description": "Bind a value with let"
   },
   "main": {
     "prefix": ["main"],
@@ -128,12 +128,12 @@
       "\t${1:undefined}$0",
       "return ()"
     ],
-    "description": "main module"
+    "description": "Define the Main module"
   },
   "module": {
     "prefix": ["mods", "mod simple"],
     "body": ["module ${1:mod} where$0"],
-    "description": "simple module"
+    "description": "Define a module"
   },
   "module exports": {
     "prefix": ["modu", "mod exports"],
@@ -143,18 +143,18 @@
       "\t${3:, ${4:export}}",
       ") where$0"
     ],
-    "description": "simple module with exports"
+    "description": "Define a module with exports"
   },
   "newtype": {
     "prefix": ["new"],
     "body": [
       "newtype ${1:Type} ${2:a} = $1 { un$1 :: ${3:a} } ${4:deriving (${5:Show, Eq})}$0"
     ],
-    "description": "Newtype definition"
+    "description": "Declare a newtype"
   },
   "opt pragma": {
     "prefix": ["opt"],
     "body": ["{-# OPTIONS_GHC ${1:opt} #-}$0"],
-    "description": "GHC options pragma"
+    "description": "Set GHC options"
   }
 }

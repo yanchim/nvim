@@ -2,27 +2,27 @@
   "Class": {
     "prefix": "class",
     "body": ["class ${1:Name}", "{", "\t$0", "}"],
-    "description": "Class"
+    "description": "Define a class"
   },
   "Console.WriteLine": {
     "prefix": "cw",
     "body": "Console.WriteLine($0);",
-    "description": "Console.WriteLine"
+    "description": "Print a line with Console.WriteLine"
   },
   "do...while loop": {
     "prefix": "do",
     "body": ["do", "{", "\t$0", "} while (${1:cond});"],
-    "description": "do...while loop"
+    "description": "Insert a do-while loop"
   },
   "Else statement": {
     "prefix": "else",
     "body": ["else", "{", "\t$0", "}"],
-    "description": "Else statement"
+    "description": "Add an else branch"
   },
   "Enum": {
     "prefix": "enum",
     "body": ["enum ${1:Name}", "{", "\t$0", "}"],
-    "description": "Enum"
+    "description": "Define an enum"
   },
   "Foreach statement": {
     "prefix": "foreach",
@@ -32,47 +32,47 @@
       "\t$0",
       "}"
     ],
-    "description": "Foreach statement"
+    "description": "Insert a foreach loop"
   },
   "for loop": {
     "prefix": "for",
     "body": ["for ($1)", "{", "\t$0", "}"],
-    "description": "for loop"
+    "description": "Insert a for loop"
   },
   "if statement": {
     "prefix": "if",
     "body": ["if (${1:cond})", "{", "\t$0", "}"],
-    "description": "if statement"
+    "description": "Insert an if statement"
   },
   "Interface": {
     "prefix": "interface",
     "body": ["interface I${1:Name}", "{", "\t$0", "}"],
-    "description": "Interface"
+    "description": "Define an interface"
   },
   "Namespace": {
     "prefix": "namespace",
     "body": ["namespace ${1:Name}", "{", "\t$0", "}"],
-    "description": "Namespace"
+    "description": "Define a namespace"
   },
   "#if": {
     "prefix": "ifd",
     "body": ["#if ${1:true}", "\t$0", "#endif"],
-    "description": "#if"
+    "description": "Insert an #if block"
   },
   "#region": {
     "prefix": "region",
     "body": ["#region ${1:Name}", "\t$0", "#endregion"],
-    "description": "#region"
+    "description": "Insert a named region"
   },
   "Struct": {
     "prefix": "struct",
     "body": ["struct ${1:Name}", "{", "\t$0", "}"],
-    "description": "Struct"
+    "description": "Define a struct"
   },
   "Switch statement": {
     "prefix": "switch",
     "body": ["switch (${1:cond})", "{", "\t$0", "}"],
-    "description": "Switch statement"
+    "description": "Insert a switch statement"
   },
   "Try catch finally": {
     "prefix": "try",
@@ -91,22 +91,22 @@
       "\t$0",
       "}"
     ],
-    "description": "Try catch"
+    "description": "Insert a try-catch block"
   },
   "Using statement": {
     "prefix": "using",
     "body": ["using (${1:resource})", "{", "\t$0", "}"],
-    "description": "Using statement"
+    "description": "Manage a resource with using"
   },
   "While loop": {
     "prefix": "while",
     "body": ["while (${1:cond})", "{", "\t$0", "}"],
-    "description": "While loop"
+    "description": "Insert a while loop"
   },
   "Function": {
     "prefix": "fn",
     "body": ["${1:public} ${2:void} ${3:Function}($4)", "{", "\t$0", "}"],
-    "description": "Create a function"
+    "description": "Define a method"
   },
   "Function async": {
     "prefix": "afn",
@@ -116,6 +116,6 @@
       "\t$0",
       "}"
     ],
-    "description": "Create an async function"
+    "description": "Define an async method"
   }
 }

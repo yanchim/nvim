@@ -2,52 +2,52 @@
   "copyright": {
     "prefix": "c)",
     "body": "Copyright (c) ${CURRENT_YEAR} ${0:Author}. All Rights Reserved.",
-    "description": "copyright"
+    "description": "Insert a copyright notice"
   },
   "diso": {
     "prefix": "diso",
     "body": "${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}T${CURRENT_HOUR}:${CURRENT_MINUTE}:${CURRENT_SECOND}",
-    "description": "ISO date time stamp"
+    "description": "Insert an ISO 8601 timestamp"
   },
   "date": {
     "prefix": "date",
     "body": "${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
-    "description": "date (Y-m-D)"
+    "description": "Insert a date (YYYY-MM-DD)"
   },
   "dateDMY": {
     "prefix": "dateDMY",
     "body": "${CURRENT_DATE}/${CURRENT_MONTH}/${CURRENT_YEAR}",
-    "description": "date (DD/MM/YY)"
+    "description": "Insert a date (DD/MM/YYYY)"
   },
   "dateMDY": {
     "prefix": "dateMDY",
     "body": "${CURRENT_MONTH}/${CURRENT_DATE}/${CURRENT_YEAR}",
-    "description": "date (m/D/Y)"
+    "description": "Insert a date (MM/DD/YYYY)"
   },
   "time": {
     "prefix": "time",
     "body": "${CURRENT_HOUR}:${CURRENT_MINUTE}",
-    "description": "time (H:M)"
+    "description": "Insert the time (HH:MM)"
   },
   "timeHMS": {
     "prefix": "timeHMS",
     "body": "${CURRENT_HOUR}:${CURRENT_MINUTE}:${CURRENT_SECOND}",
-    "description": "time (H:M:S)"
+    "description": "Insert the time (HH:MM:SS)"
   },
   "datetime": {
     "prefix": "datetime",
     "body": "${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE} ${CURRENT_HOUR}:${CURRENT_MINUTE}",
-    "description": "time and date (Y-m-d H:M)"
+    "description": "Insert the date and time (YYYY-MM-DD HH:MM)"
   },
   "Lorem Ipsum Sentence": {
     "prefix": "loremsentence",
     "body": "Lorem ipsum dolor sit amet, qui minim labore adipisicing minim sint cillum sint consectetur cupidatat.",
-    "description": "Lorem Ipsum Sentence"
+    "description": "Insert a sentence of placeholder text"
   },
   "Lorem Ipsum Paragraph": {
     "prefix": "loremparagraph",
     "body": "Lorem ipsum dolor sit amet, officia excepteur ex fugiat reprehenderit enim labore culpa sint ad nisi Lorem pariatur mollit ex esse exercitation amet. Nisi anim cupidatat excepteur officia. Reprehenderit nostrud nostrud ipsum Lorem est aliquip amet voluptate voluptate dolor minim nulla est proident. Nostrud officia pariatur ut officia. Sit irure elit esse ea nulla sunt ex occaecat reprehenderit commodo officia dolor Lorem duis laboris cupidatat officia voluptate. Culpa proident adipisicing id nulla nisi laboris ex in Lorem sunt duis officia eiusmod. Aliqua reprehenderit commodo ex non excepteur duis sunt velit enim. Voluptate laboris sint cupidatat ullamco ut ea consectetur et est culpa et culpa duis.",
-    "description": "Lorem Ipsum Paragraph"
+    "description": "Insert a paragraph of placeholder text"
   },
   "cut": {
     "prefix": "cut",
@@ -56,11 +56,11 @@
       "$0",
       "--8<---------------cut here---------------end--------------->8---"
     ],
-    "description": "Cut text"
+    "description": "Mark a section to cut"
   },
   "uuid": {
     "prefix": "uuid",
     "body": "${UUID}",
-    "description": "UUID v4"
+    "description": "Generate a UUID v4"
   }
 }

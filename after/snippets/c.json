@@ -2,52 +2,52 @@
   "#include <...>": {
     "prefix": "inc",
     "body": "#include <$0>",
-    "description": "#include <...> snippet"
+    "description": "Include a system header"
   },
   "#include \"...\"": {
     "prefix": "incl",
     "body": "#include \"$0\"",
-    "description": "#include \"...\" snippet"
+    "description": "Include a local header"
   },
   "#include <stdio.h>": {
     "prefix": "io",
     "body": "#include <stdio.h>",
-    "description": "#include <stdio.h> snippet"
+    "description": "Include stdio.h"
   },
   "#include <stdlib.h>": {
     "prefix": "lib",
     "body": "#include <stdlib.h>",
-    "description": "#include <stdlib.h> snippet"
+    "description": "Include stdlib.h"
   },
   "#include <string.h>": {
     "prefix": "str",
     "body": "#include <string.h>",
-    "description": "#include <string.h> snippet"
+    "description": "Include string.h"
   },
   "#define macro": {
     "prefix": "#def",
     "body": "#define ${1:MACRO}",
-    "description": "Textual macro snippet"
+    "description": "Define a macro"
   },
   "#define macro()": {
     "prefix": "#deff",
     "body": "#define ${1:MACRO}($2) ($3)",
-    "description": "Function-like macro snippet"
+    "description": "Define a function-like macro"
   },
   "#if": {
     "prefix": "#if",
     "body": ["#if ${1:0}", "$0", "#endif /* if $1 */"],
-    "description": "#if snippet"
+    "description": "Insert an #if block"
   },
   "#ifdef": {
     "prefix": "#ifdef",
     "body": ["#ifdef ${1:MACRO}", "$0", "#endif /* ifdef $1 */"],
-    "description": "#ifdef snippet"
+    "description": "Insert an #ifdef block"
   },
   "#ifndef": {
     "prefix": "#ifndef",
     "body": ["#ifndef ${1:MACRO}", "$0", "#endif /* ifndef $1 */"],
-    "description": "#ifndef snippet"
+    "description": "Insert an #ifndef block"
   },
   "include once": {
     "prefix": "#once",
@@ -57,37 +57,37 @@
       "$0",
       "#endif /* end of include guard: $1_H */"
     ],
-    "description": "Header include guard"
+    "description": "Add a header guard"
   },
   "#error": {
     "prefix": "err",
     "body": "#error \"$0\"",
-    "description": "#error snippet"
+    "description": "Emit a preprocessor error"
   },
   "#warning": {
     "prefix": "warn",
     "body": "#warning \"$0\"",
-    "description": "#warning snippet"
+    "description": "Emit a preprocessor warning"
   },
   "asserth": {
     "prefix": "asserth",
     "body": "#include <assert.h>",
-    "description": "assert() snippet"
+    "description": "Include assert.h"
   },
   "assert": {
     "prefix": "assert",
     "body": "assert($0);",
-    "description": "assert() snippet"
+    "description": "Check a runtime assertion"
   },
   "static_assert": {
     "prefix": "staticassert",
     "body": "static_assert(${1:expr}, ${2:message});",
-    "description": "assert() snippet"
+    "description": "Check a compile-time assertion"
   },
   "documentation": {
     "prefix": "doc",
     "body": ["/**", " * ${0}", " */"],
-    "description": "Documentation"
+    "description": "Insert a documentation comment"
   },
   "Initial Template": {
     "prefix": "init",
@@ -100,7 +100,7 @@
       "\treturn 0;",
       "}"
     ],
-    "description": "Template for a tiny C program"
+    "description": "Create a minimal C program"
   },
   "main() function": {
     "prefix": "fnmain",
@@ -111,37 +111,37 @@
       "\treturn 0;",
       "}"
     ],
-    "description": "Main() function snippet"
+    "description": "Define the main function"
   },
   "if": {
     "prefix": "if",
     "body": ["if (${1:cond}) {", "\t$0", "}"],
-    "description": "if snippet"
+    "description": "Insert an if statement"
   },
   "switch": {
     "prefix": "switch",
     "body": ["switch (${1:key}) {", "\t$0", "}"],
-    "description": "Code snippet for switch statement"
+    "description": "Insert a switch statement"
   },
   "while": {
     "prefix": "while",
     "body": ["while (${1:pred}) {", "\t$0", "}"],
-    "description": "'while' loop snippet"
+    "description": "Insert a while loop"
   },
   "do...while": {
     "prefix": "dowhile",
     "body": ["do {", "\t$0", "} while (${1:pred});"],
-    "description": "do...while loop snippet"
+    "description": "Insert a do-while loop"
   },
   "for": {
     "prefix": "for",
     "body": ["for (${1}) {", "\t$0", "}"],
-    "description": "Generic 'for' loop"
+    "description": "Insert a for loop"
   },
   "function declaration": {
     "prefix": "fnd",
     "body": "${1:void} ${2:func}(${3});",
-    "description": "Make a function declaration/definition/pointer"
+    "description": "Declare a function"
   },
   "Function definition": {
     "prefix": "fn",
@@ -151,41 +151,41 @@
   "typedef": {
     "prefix": "typedef",
     "body": ["typedef ${1:void} ${2:alias};"],
-    "description": "'typedef' snippet"
+    "description": "Define a type alias"
   },
   "typedef struct": {
     "prefix": "typedefst",
     "body": ["typedef struct ${1:Struct} {", "\t$0", "} ${2:alias};"],
-    "description": "Implicit struct typedef"
+    "description": "Define a struct with a type alias"
   },
   "typedef union": {
     "prefix": "typedefun",
     "body": ["typedef union ${1:Union} {", "\t$0", "} ${2:alias};"],
-    "description": "Implicit union typedef"
+    "description": "Define a union with a type alias"
   },
   "enum": {
     "prefix": "enum",
     "body": ["enum ${1:Enum} {", "\t$0", "};"],
-    "description": "Define an enumeration"
+    "description": "Define an enum"
   },
   "printf": {
     "prefix": "printf",
     "body": "printf($0);",
-    "description": "printf() snippet"
+    "description": "Print formatted output with printf"
   },
   "print variable": {
     "prefix": "printfv",
     "body": "printf(\"$1 = %${2:d}\\n\", ${1:var});",
-    "description": "Call printf() to log value of a variable"
+    "description": "Print a variable with its name"
   },
   "struct": {
     "prefix": "struct",
     "body": ["struct ${1:Struct} {", "\t$0", "};"],
-    "description": "'struct' snippet"
+    "description": "Define a struct"
   },
   "union": {
     "prefix": "union",
     "body": ["union ${1:Union} {", "\t$0", "};"],
-    "description": "'union' snippet"
+    "description": "Define a union"
   }
 }

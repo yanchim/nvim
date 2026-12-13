@@ -2,58 +2,66 @@
   "require": {
     "prefix": "require",
     "body": "require('${1:module}')",
-    "description": "Require module"
+    "description": "Require a module"
   },
   "local require": {
     "prefix": "localrequire",
     "body": "local ${1:var} = require('${2:module}')",
-    "description": "Require module as a variable"
+    "description": "Bind a module to a local variable"
   },
   "if": {
     "prefix": "if",
-    "body": ["if ${1:cond} then", "\t$0", "end"]
+    "body": ["if ${1:cond} then", "\t$0", "end"],
+    "description": "Insert an if statement"
   },
   "elseif": {
     "prefix": "elseif",
-    "body": ["elseif ${1:cond} then", "\t$0"]
+    "body": ["elseif ${1:cond} then", "\t$0"],
+    "description": "Add an elseif branch"
   },
   "for": {
     "prefix": "for",
     "body": ["for ${1:i} = $2 do", "\t$0", "end"],
-    "description": "for loop range"
+    "description": "Insert a numeric for loop"
   },
   "foreach": {
     "prefix": "foreach",
-    "body": ["for k, v in pairs(${1:table}) do", "\t$0", "end"]
+    "body": ["for k, v in pairs(${1:table}) do", "\t$0", "end"],
+    "description": "Iterate over table entries with pairs"
   },
   "lambda": {
     "prefix": "lambda",
-    "body": ["function($1)", "\t${0:-- code}", "end"]
+    "body": ["function($1)", "\t${0:-- code}", "end"],
+    "description": "Define an anonymous function"
   },
   "function": {
     "prefix": "fn",
-    "body": ["function ${1:name}($2)", "\t${0:-- code}", "end"]
+    "body": ["function ${1:name}($2)", "\t${0:-- code}", "end"],
+    "description": "Define a function"
   },
   "print": {
     "prefix": "print",
-    "body": "print($0)"
+    "body": "print($0)",
+    "description": "Print a value"
   },
   "self": {
     "prefix": "self",
-    "body": ["function self:${1:method}($2)", "\t$0", "end"]
+    "body": ["function self:${1:method}($2)", "\t$0", "end"],
+    "description": "Define a method on self"
   },
   "while": {
     "prefix": "while",
-    "body": ["while ${1:cond} do", "\t$0", "end"]
+    "body": ["while ${1:cond} do", "\t$0", "end"],
+    "description": "Insert a while loop"
   },
   "pcall": {
     "prefix": "pcall",
     "body": ["pcall(${1:function})"],
-    "description": "Protect call a function"
+    "description": "Call a function with pcall"
   },
   "locpcall": {
     "prefix": "localpcall",
     "body": ["local ${1:status}, ${2:err_or_value} = pcall(${3:function})"],
-    "description": "Protect call a function as a variable"
+    "description": "Capture the status and result of pcall"
   }
 }

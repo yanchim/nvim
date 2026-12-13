@@ -2,17 +2,17 @@
   "case_class": {
     "prefix": "caseclass",
     "body": "case class ${1:ClassName}(${2:argName}: ${3:ArgType})",
-    "description": "Case class"
+    "description": "Define a case class"
   },
   "class": {
     "prefix": "class",
     "body": ["class ${1:ClassName} {", "\t$0", "}"],
-    "description": "Class scala2"
+    "description": "Define a class with braces"
   },
   "def": {
     "prefix": "def",
     "body": "def ${1:name}($2): ${3:Unit} = $0",
-    "description": "Method"
+    "description": "Define a method"
   },
   "for in scala2": {
     "prefix": "for2",
@@ -21,7 +21,7 @@
       "\t${0:println(element.toString)}",
       "}"
     ],
-    "description": "scala2 for"
+    "description": "Insert a Scala 2 for loop"
   },
   "for in scala3": {
     "prefix": "for",
@@ -29,22 +29,22 @@
       "for ${1:element} <- ${2:elements}",
       "\tdo ${0:println(element.toString)}"
     ],
-    "description": "scala3 for"
+    "description": "Insert a Scala 3 for loop"
   },
   "if in scala2": {
     "prefix": "if2",
     "body": ["if (${1:cond}) {", "\t$0", "}"],
-    "description": "scala2 if"
+    "description": "Insert a Scala 2 if expression"
   },
   "if in scala3": {
     "prefix": "if",
     "body": ["if ${1:cond} then", "\t$0"],
-    "description": "scala3 if"
+    "description": "Insert a Scala 3 if expression"
   },
   "main": {
     "prefix": "main",
     "body": ["@main def $TM_FILENAME_BASE() = ${2:println(\"Hello, World!\")}"],
-    "description": "scala3 main"
+    "description": "Define a Scala 3 main method"
   },
   "main_object": {
     "prefix": "obj_main",
@@ -55,7 +55,7 @@
       "\t}",
       "}"
     ],
-    "description": "Object with main method"
+    "description": "Define an object with a main method"
   },
   "match in scala2": {
     "prefix": "match2",
@@ -65,7 +65,7 @@
       "\tcase _ => ${5:\"other\"}",
       "}"
     ],
-    "description": "Branch based on conditions using pattern matching"
+    "description": "Match patterns in Scala 2"
   },
   "match in scala3": {
     "prefix": "match",
@@ -74,7 +74,7 @@
       "\tcase ${2:0} => ${3:\"zero\"}",
       "\tcase _ => ${5:\"other\"}"
     ],
-    "description": "Branch based on conditions using pattern matching"
+    "description": "Match patterns in Scala 3"
   },
   "object": {
     "prefix": "object",
@@ -83,22 +83,22 @@
       "\t${2:println(\"Hello, world!\")}",
       "}"
     ],
-    "description": "Object"
+    "description": "Define an object"
   },
   "print": {
     "prefix": "print",
     "body": "print($0)",
-    "description": "print"
+    "description": "Print a value"
   },
   "println": {
     "prefix": "println",
     "body": "println($0)",
-    "description": "print with a newline"
+    "description": "Print a line"
   },
   "trait": {
     "prefix": "trait",
     "body": ["trait ${1:TraitName} {", "\t$0", "}"],
-    "description": "scala2 trait"
+    "description": "Define a trait"
   },
   "try in scala2": {
     "prefix": "try2",
@@ -111,7 +111,7 @@
       "\t$0",
       "}"
     ],
-    "description": "scala2 try"
+    "description": "Handle exceptions in Scala 2"
   },
   "try in scala3": {
     "prefix": "try",
@@ -123,21 +123,21 @@
       "finally",
       "\t$0"
     ],
-    "description": "scala2 try"
+    "description": "Handle exceptions in Scala 3"
   },
   "val": {
     "prefix": "val",
     "body": "val ${1:name}: ${2:Type} = $0",
-    "description": "Method"
+    "description": "Declare an immutable value"
   },
   "while in scala2": {
     "prefix": "while2",
     "body": ["while (${1:cond}) {", "\t$0", "}"],
-    "description": "While loop scala2"
+    "description": "Insert a Scala 2 while loop"
   },
   "while in scala3": {
     "prefix": "while",
     "body": ["while ${1:cond}", "\tdo $0"],
-    "description": "While loop scala3"
+    "description": "Insert a Scala 3 while loop"
   }
 }

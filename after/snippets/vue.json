@@ -2,47 +2,47 @@
   "template": {
     "prefix": "template",
     "body": ["<template>", "\t$0", "</template>"],
-    "description": "template element"
+    "description": "Insert a template block"
   },
   "script": {
     "prefix": "script",
     "body": ["<script>", "$0", "</script>"],
-    "description": "script element"
+    "description": "Insert a script block"
   },
   "script lang": {
     "prefix": "scriptLang",
     "body": ["<script lang=\"${1:ts}\">", "$0", "</script>"],
-    "description": "script element with lang"
+    "description": "Set the language of a script block"
   },
   "script setup": {
     "prefix": "scriptSetup",
     "body": ["<script setup>", "$0", "</script>"],
-    "description": "script setup element"
+    "description": "Insert a script setup block"
   },
   "script setup lang": {
     "prefix": "scriptSetupLang",
     "body": ["<script setup lang=\"${1:ts}\">", "$0", "</script>"],
-    "description": "script setup element with lang"
+    "description": "Set the language of a script setup block"
   },
   "style": {
     "prefix": "style",
     "body": ["<style>", "$0", "</style>"],
-    "description": "style element"
+    "description": "Insert a style block"
   },
   "style lang": {
     "prefix": "styleLang",
     "body": ["<style lang=\"${1:css}\">", "$0", "</style>"],
-    "description": "style element with lang"
+    "description": "Set the language of a style block"
   },
   "style scoped": {
     "prefix": "styleScoped",
     "body": ["<style scoped>", "$0", "</style>"],
-    "description": "style scoped element"
+    "description": "Insert a scoped style block"
   },
   "style lang scoped": {
     "prefix": "styleLangScoped",
     "body": ["<style lang=\"$1\" scoped>", "$0", "</style>"],
-    "description": "style scoped element with lang"
+    "description": "Set the language of a scoped style block"
   },
   "SFC": {
     "prefix": "sfc",
@@ -59,7 +59,7 @@
       "",
       "</style>"
     ],
-    "description": "Single File Component"
+    "description": "Create a single-file component"
   },
   "SFC with lang": {
     "prefix": "sfcLang",
@@ -76,7 +76,7 @@
       "",
       "</style>"
     ],
-    "description": "Single File Component with Lang"
+    "description": "Create a single-file component with a script language"
   },
   "SFC setup": {
     "prefix": "sfcSetup",
@@ -93,7 +93,7 @@
       "",
       "</style>"
     ],
-    "description": "Single File Component with Setup"
+    "description": "Create a single-file component with script setup"
   },
   "SFC setup with lang": {
     "prefix": "sfcSetupLang",
@@ -110,6 +110,6 @@
       "",
       "</style>"
     ],
-    "description": "Single File Component with Setup and Lang"
+    "description": "Create a single-file component with script setup and a language"
   }
 }

@@ -1,51 +1,50 @@
 {
   "center block": {
-    "description": "#+BEGIN_CENTER block",
     "prefix": "<C",
-    "body": ["#+BEGIN_CENTER", "$0", "#+END_CENTER"]
+    "body": ["#+BEGIN_CENTER", "$0", "#+END_CENTER"],
+    "description": "Center a block"
   },
   "comment block": {
-    "description": "#+BEGIN_COMMENT block",
     "prefix": "<c",
-    "body": ["#+BEGIN_COMMENT", "$0", "#+END_COMMENT"]
+    "body": ["#+BEGIN_COMMENT", "$0", "#+END_COMMENT"],
+    "description": "Insert a comment block"
   },
   "example block": {
-    "description": "#+BEGIN_EXAMPLE block",
     "prefix": "<e",
-    "body": ["#+BEGIN_EXAMPLE", "$0", "#+END_EXAMPLE"]
+    "body": ["#+BEGIN_EXAMPLE", "$0", "#+END_EXAMPLE"],
+    "description": "Insert an example block"
   },
   "src block": {
-    "description": "#+BEGIN_SRC ... block",
     "prefix": "<s",
-    "body": ["#+BEGIN_SRC ${1:lang}", "$0", "#+END_SRC"]
+    "body": ["#+BEGIN_SRC ${1:lang}", "$0", "#+END_SRC"],
+    "description": "Insert a source block"
   },
   "verse": {
-    "description": "verse",
     "prefix": "<v",
-    "body": ["#+BEGIN_VERSE", "$0", "#+END_VERSE"]
+    "body": ["#+BEGIN_VERSE", "$0", "#+END_VERSE"],
+    "description": "Insert a verse block"
   },
   "export ascii": {
-    "description": "#+BEGIN_EXPORT ascii",
     "prefix": "<a",
-    "body": ["#+BEGIN_EXPORT ascii", "$0", "#+END_EXPORT"]
+    "body": ["#+BEGIN_EXPORT ascii", "$0", "#+END_EXPORT"],
+    "description": "Export a block as ASCII"
   },
   "export html": {
-    "description": "#+BEGIN_EXPORT html block",
     "prefix": "<h",
-    "body": ["#+BEGIN_EXPORT html", "$0", "#+END_EXPORT"]
+    "body": ["#+BEGIN_EXPORT html", "$0", "#+END_EXPORT"],
+    "description": "Export a block as HTML"
   },
   "export latex": {
-    "description": "#+BEGIN_EXPORT latex block",
     "prefix": "<l",
-    "body": ["#+BEGIN_EXPORT latex", "$0", "#+END_EXPORT"]
+    "body": ["#+BEGIN_EXPORT latex", "$0", "#+END_EXPORT"],
+    "description": "Export a block as LaTeX"
   },
   "quote block": {
-    "description": "#+BEGIN_QUOTE block",
     "prefix": "<q",
-    "body": ["#+BEGIN_QUOTE", "$0", "#+END_QUOTE"]
+    "body": ["#+BEGIN_QUOTE", "$0", "#+END_QUOTE"],
+    "description": "Insert a quote block"
   },
   "blog": {
-    "description": "blog",
     "prefix": "blog",
     "body": [
       "#+STARTUP: showall indent",
@@ -57,15 +56,15 @@
       "excerpt: ${2:excerpt}",
       "---",
       "$0"
-    ]
+    ],
+    "description": "Create a blog post"
   },
   "code": {
-    "description": "code",
     "prefix": "code",
-    "body": ["#+BEGIN_${1:LANG} ${2:options}", "$0", "#+END_$1"]
+    "body": ["#+BEGIN_${1:LANG} ${2:options}", "$0", "#+END_$1"],
+    "description": "Insert a named block"
   },
   "dot": {
-    "description": "dot",
     "prefix": "dot",
     "body": [
       "#+BEGIN_SRC dot :file ${1:file} :cmdline -T${2:pdf} :exports none :results silent",
@@ -73,20 +72,20 @@
       "#+END_SRC",
       "",
       "[[file:$1]]"
-    ]
+    ],
+    "description": "Insert a Graphviz DOT source block"
   },
   "elisp": {
-    "description": "elisp",
     "prefix": "elisp",
-    "body": ["#+BEGIN_SRC emacs-lisp :tangle yes", "$0", "#+END_SRC"]
+    "body": ["#+BEGIN_SRC emacs-lisp :tangle yes", "$0", "#+END_SRC"],
+    "description": "Insert an Emacs Lisp source block"
   },
   "embedded": {
-    "description": "embedded",
     "prefix": "emb",
-    "body": ["src_${1:lang}${2:[${3:where}]}{${4:code}}"]
+    "body": ["src_${1:lang}${2:[${3:where}]}{${4:code}}"],
+    "description": "Embed inline source code"
   },
   "entry": {
-    "description": "entry",
     "prefix": "entry",
     "body": [
       "#+BEGIN_HTML",
@@ -96,47 +95,47 @@
       "---",
       "#+END_HTML",
       "$0"
-    ]
+    ],
+    "description": "Create a page entry"
   },
   "export": {
-    "description": "export",
     "prefix": "export",
-    "body": ["#+BEGIN_EXPORT ${1:type}", "$0", "#+END_EXPORT"]
+    "body": ["#+BEGIN_EXPORT ${1:type}", "$0", "#+END_EXPORT"],
+    "description": "Insert an export block"
   },
   "figure": {
-    "description": "figure",
     "prefix": "fig",
     "body": [
       "#+CAPTION: ${1:caption}",
       "#+ATTR_LATEX: ${2:scale=0.75}",
       "#+LABEL: fig:${3:label}"
-    ]
+    ],
+    "description": "Add a figure caption and label"
   },
   "header": {
-    "description": "org-file header",
     "prefix": "head",
     "body": [
       "#+TITLE:     ${1:Untitled Document}",
       "#+AUTHOR:    ${2:Author}",
       "#+DATE:      ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}"
-    ]
+    ],
+    "description": "Insert an Org file header"
   },
   "image": {
-    "description": "img",
     "prefix": "img",
     "body": [
       "#+ATTR_HTML: :alt $2 :align ${3:left} :class img",
       "[[${1:src}]${4:[${5:title}]}]",
       "$0"
-    ]
+    ],
+    "description": "Insert an image link"
   },
   "latex": {
-    "description": "latex",
     "prefix": "latex",
-    "body": ["#+BEGIN_LATEX", "$0", "#+END_LATEX"]
+    "body": ["#+BEGIN_LATEX", "$0", "#+END_LATEX"],
+    "description": "Insert a LaTeX block"
   },
   "latex matrix": {
-    "description": "matrix",
     "prefix": "matrix",
     "body": [
       "\\left \\(",
@@ -145,15 +144,17 @@
       "\t\t$0",
       "\t\\end{array}",
       "\\right \\)"
-    ]
+    ],
+    "description": "Insert a LaTeX matrix"
   },
   "todo": {
-    "description": "TODO item",
     "prefix": "todo",
-    "body": ["TODO ${1:task description}"]
+    "body": ["TODO ${1:task description}"],
+    "description": "Add a TODO item"
   },
   "html width": {
-    "description": "#+attr_html: :width ...",
-    "body": ["#+ATTR_HTML: :width ${1:500px}"]
+    "prefix": "htmlwidth",
+    "body": ["#+ATTR_HTML: :width ${1:500px}"],
+    "description": "Set the HTML width"
   }
 }
